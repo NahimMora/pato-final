@@ -1,10 +1,16 @@
 node_modules/
 dist/
 _extract/
-APUNTES CATEDRA/
-FINALES/
-PDF PROFESORA ORTIZ/
-*.download
 tools/__pycache__/
-
 .claude/
+# Acceso directo malicioso (abre mshta contra un sitio externo): NO publicar
+*.download
+# > 100 MB: publicados como assets del release «fuentes»
+PDF PROFESORA ORTIZ/REPASO 2 ERA.pptx
+PDF PROFESORA ORTIZ/REPASO 2 ERA1.pptx
+PDF PROFESORA ORTIZ/REPASO - 1º ERA PATOLOGIA 2026.pptx
+PDF PROFESORA ORTIZ/PIEL.pptx
+PDF PROFESORA ORTIZ/PATOLOGIA FEMENINA .pptx
+PDF PROFESORA ORTIZ/TUMORES DE PARTES BLANDAS.pptx
+PDF PROFESORA ORTIZ/DIGESTIVO.pptx
+PDF PROFESORA ORTIZ/NEOPLASIA 2026.pptx
