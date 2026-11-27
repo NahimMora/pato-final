@@ -1,0 +1,10 @@
+node_modules/
+dist/
+_extract/
+APUNTES CATEDRA/
+FINALES/
+PDF PROFESORA ORTIZ/
+*.download
+tools/__pycache__/
+
+.claude/

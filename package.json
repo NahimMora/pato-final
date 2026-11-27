@@ -1,0 +1,30 @@
+{
+  "name": "pato-final",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Pato Final: plataforma para el final de Patología (mapas, láminas macro/micro, simulador de imágenes, preguntas, cronograma y fichas para ChatGPT)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview --port 4792",
+    "imgs": "python tools/build_imgs.py",
+    "check": "esbuild tools/check.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.tmp/check.mjs --log-level=warning && node node_modules/.tmp/check.mjs",
+    "pdf": "node tools/build-pdfs.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/big-shoulders-display": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "puppeteer-core": "^23.10.0",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  }
+}
