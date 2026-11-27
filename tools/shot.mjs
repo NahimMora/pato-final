@@ -8,7 +8,7 @@ const errs = [];
 p.on('pageerror', (e) => errs.push(e.message));
 p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
 if (tema) await p.evaluateOnNewDocument((t) => localStorage.setItem('pato-final:tema-visual', t), tema);
-await p.goto('http://localhost:4791/#' + ruta, { waitUntil: 'networkidle0' });
+await p.goto((process.env.BASE || 'http://localhost:4791/') + '#' + ruta, { waitUntil: 'networkidle0' });
 await new Promise((r) => setTimeout(r, 400));
 await p.screenshot({ path: out, fullPage: false });
 console.log(errs.length ? 'ERRORES: ' + errs.join(' | ') : 'sin errores');
