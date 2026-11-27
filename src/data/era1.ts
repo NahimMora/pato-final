@@ -160,7 +160,7 @@ const necrosis: Tema = {
     {
       titulo: '¿Por qué cada tipo se ve así?',
       texto: '- **Coagulativa**: la isquemia también destruye las enzimas → el tejido muerto conserva el contorno («ciudad fantasma»). Órganos sólidos: corazón, riñón, bazo.\n- **Licuefactiva**: las enzimas de los neutrófilos (absceso) o la riqueza en lípidos del **cerebro** licúan el tejido.\n- **Caseosa**: TBC; mezcla de coagulación y lisis rodeada de granuloma; macro blanca, friable, como **queso**.\n- **Grasa**: las **lipasas** del páncreas liberan ácidos grasos que se unen al **calcio** (saponificación) → manchas blancas «de tiza».\n- **Fibrinoide**: daño inmunológico de la pared vascular; depósito rosado brillante tipo fibrina.',
-      img: im('R1b/s001_1', 'macro', 'Infarto renal: necrosis coagulativa en cuña'),
+      img: im('R1b/s001_1', 'macro', 'Infarto renal: necrosis coagulativa en cuña', { marcas: [{t: 'circ', x: 68, y: 70, r: 13, txt: 'infarto en cuña'}] }),
     },
   ],
   enfs: [
@@ -172,9 +172,9 @@ const necrosis: Tema = {
       teoria: 'Típica del infarto en órganos sólidos (corazón, riñón, bazo). Excepción: el infarto cerebral es licuefactivo.',
       respuesta: 'Macro: riñón con lesión blanco-amarillenta en forma de cuña, base subcapsular, bordes netos. Micro: se conservan los contornos de túbulos y glomérulos, células eosinófilas sin núcleo, infiltrado de PMN («ciudad fantasma»). Dx: necrosis coagulativa (infarto renal blanco por isquemia).',
       imgs: [
-        im('R1b/s001_1', 'macro', 'Infarto renal: lesión blanco-amarillenta en cuña', { seVe: 'Corte de riñón con área pálida en cuña de base subcapsular.' }),
+        im('R1b/s001_1', 'macro', 'Infarto renal: lesión blanco-amarillenta en cuña', { marcas: [{t: 'circ', x: 68, y: 70, r: 13, txt: 'infarto en cuña'}], seVe: 'Corte de riñón con área pálida en cuña de base subcapsular.' }),
         im('R1b/s001_2', 'micro', 'Necrosis coagulativa: área pálida eosinófila (fantasma) rodeada de tejido vital'),
-        im('R1/s013_1', 'macro', 'Infarto renal blanco en cuña (corte longitudinal)'),
+        im('R1/s013_1', 'macro', 'Infarto renal blanco en cuña (corte longitudinal)', { marcas: [{t: 'circ', x: 40, y: 38, r: 9, txt: 'cuña pálida', ly: 12}] }),
         im('R1/s013_2', 'micro', 'Infarto: zona de necrosis coagulativa (círculo) con borde inflamatorio'),
         im('R1/s011_1', 'macro', 'Corazón: infarto de miocardio (círculo)'),
         im('R1/s011_2', 'micro', 'Miocardio con necrosis coagulativa: fibras eosinófilas sin núcleos'),
@@ -194,10 +194,10 @@ const necrosis: Tema = {
       teoria: 'Infecciones purulentas (abscesos, pielonefritis aguda) e infarto cerebral. Final: «la necrosis licuefactiva se observa en infecciones purulentas»; «absceso pulmonar → necrosis licuefactiva».',
       respuesta: 'Macro: pulmón con cavidad de contenido purulento, bordes irregulares. Micro: pérdida de la arquitectura, abundantes neutrófilos y detritus (pus). Dx: necrosis licuefactiva (absceso pulmonar por bacterias piógenas).',
       imgs: [
-        im('R1/s009_1', 'macro', 'Pulmón con absceso: cavidad con material necrótico'),
+        im('R1/s009_1', 'macro', 'Pulmón con absceso: cavidad con material necrótico', { marcas: [{t: 'circ', x: 33, y: 22, r: 11, txt: 'absceso', ly: 6}] }),
         im('R1/s009_2', 'micro', 'Absceso: masa de neutrófilos (círculo verde) que borra la arquitectura'),
         im('R1/s009_3', 'micro', 'Pus: neutrófilos y detritus'),
-        im('R1/s010_1', 'macro', 'Encéfalo: infarto antiguo con cavitación (necrosis licuefactiva)'),
+        im('R1/s010_1', 'macro', 'Encéfalo: infarto antiguo con cavitación (necrosis licuefactiva)', { marcas: [{t: 'circ', x: 22, y: 32, r: 9, txt: 'infarto reblandecido', lx: 40, ly: 9}] }),
         im('R1/s010_2', 'micro', 'Cerebro: necrosis licuefactiva con macrófagos'),
       ],
       confunde: ['nec-coagulativa', 'nec-caseosa'],
@@ -225,7 +225,7 @@ const necrosis: Tema = {
       respuesta: 'Macro: páncreas y grasa peripancreática con focos blanquecinos opacos «en mancha de tiza». Micro: sombras de adipocitos necróticos, depósitos basófilos de calcio e infiltrado inflamatorio. Dx: necrosis grasa (pancreatitis aguda, saponificación).',
       imgs: [
         im('R1b/s010_1', 'macro', 'Páncreas con necrosis grasa: focos blanquecinos de saponificación'),
-        im('R1b/s010_2', 'micro', 'Necrosis grasa: sombras de adipocitos y depósitos de calcio'),
+        im('R1b/s010_2', 'micro', 'Necrosis grasa: sombras de adipocitos y depósitos de calcio', { marcas: [{t: 'circ', x: 55, y: 75, r: 12, txt: 'sombras de adipocitos', ly: 52}] }),
       ],
     },
     {
@@ -396,7 +396,7 @@ const gota: Tema = {
       teoria: 'Aparece a los ~10 años de evolución. Complicaciones: artritis crónica, nefropatía/litiasis úrica, HTA, enfermedad cardiovascular.',
       respuesta: 'Micro: depósitos de cristales de urato monosódico en forma de aguja, bordeados por histiocitos, células gigantes multinucleadas, fibroblastos y linfocitos, con cápsula fibrosa. Dx: tofo gotoso (gota tofácea crónica).',
       imgs: [
-        im('R1/s020_1', 'micro', 'Tofo: cristales en aguja bordeados por histiocitos y células gigantes'),
+        im('R1/s020_1', 'micro', 'Tofo: cristales en aguja bordeados por histiocitos y células gigantes', { marcas: [{t: 'circ', x: 63, y: 50, r: 12, txt: 'cristales de urato'}] }),
         im('R1/s019_4', 'micro', 'Tofo (panorámica): cristales de urato y cápsula fibrosa (rotulado)'),
         im('R1/s019_3', 'micro', 'Tofo: depósito central rodeado de reacción granulomatosa'),
         im('R1b/s011_1', 'micro', 'Tofos múltiples en tejido conectivo'),
@@ -587,7 +587,7 @@ const lipidos: Tema = {
       respuesta: 'Macro: hígado aumentado de tamaño, color amarillento, superficie lisa, bordes romos. Micro: hepatocitos con vacuolas lipídicas claras, grandes, que desplazan el núcleo a la periferia. Dx: esteatosis hepática (cambio graso).',
       imgs: [
         im('R1/s045_1', 'macro', 'Hígado graso: amarillento, aumentado de tamaño'),
-        im('R1/s045_2', 'micro', 'Esteatosis macrovesicular (PT: tracto portal; CV: vena central)'),
+        im('R1/s045_2', 'micro', 'Esteatosis macrovesicular (PT: tracto portal; CV: vena central)', { marcas: [{t: 'circ', x: 83, y: 30, r: 6, txt: 'vacuolas de grasa', lx: 78, ly: 12}] }),
         im('R1b/s006_1', 'macro', 'Hígado normal vs. con exceso de grasa'),
         im('R1b/s006_2', 'micro', 'Esteatosis con fibrosis perisinusoidal «en alambre de gallinero» (tricrómico)'),
       ],
@@ -602,7 +602,7 @@ const lipidos: Tema = {
       respuesta: 'Macro: hígado disminuido de tamaño, de superficie nodular difusa, consistencia aumentada, color pardo amarillento. Micro: nódulos de regeneración de hepatocitos rodeados por tabiques de fibrosis (azules con tricrómico), con pérdida de la arquitectura lobulillar. Dx: cirrosis hepática (micronodular).',
       imgs: [
         im('R1/s044_1', 'macro', 'Hígado cirrótico: superficie nodular difusa'),
-        im('R1/s044_2', 'micro', 'Cirrosis (tricrómico): tabiques fibrosos azules y nódulos'),
+        im('R1/s044_2', 'micro', 'Cirrosis (tricrómico): tabiques fibrosos azules y nódulos', { marcas: [{t: 'circ', x: 46, y: 45, r: 10, txt: 'tabique fibroso', ly: 20}, {t: 'circ', x: 22, y: 72, r: 9, txt: 'nódulo', ly: 53}] }),
       ],
       confunde: ['esteatosis', 'hepatica-congestiva'],
     },
@@ -827,7 +827,7 @@ const ic: Tema = {
       teoria: 'Los glóbulos rojos que salen al alvéolo por la congestión son fagocitados y su hemoglobina se transforma en hemosiderina.',
       respuesta: 'Macro: pulmón de consistencia aumentada y color pardo. Micro: septos engrosados por fibrosis, capilares congestivos y abundantes hemosiderófagos intraalveolares («células de la insuficiencia cardíaca»). Dx: congestión pulmonar crónica / induración parda (IC izquierda).',
       imgs: [
-        im('R1/s037_1', 'micro', 'Micro: hemosiderófagos (células de la IC) y fibrosis intersticial; macro: induración parda'),
+        im('R1/s037_1', 'micro', 'Micro: hemosiderófagos (células de la IC) y fibrosis intersticial; macro: induración parda', { marcas: [{t: 'circ', x: 30, y: 48, r: 12, txt: 'células de la IC'}, {t: 'circ', x: 86, y: 55, r: 9, txt: 'pulmón pardo'}] }),
       ],
       confunde: ['eap'],
     },
@@ -839,7 +839,7 @@ const ic: Tema = {
       teoria: 'La sangre se estanca en las venas suprahepáticas y centrales; el centro del lobulillo es la zona más alejada del oxígeno.',
       respuesta: 'Macro: hígado aumentado de tamaño, con superficie de corte que muestra un reticulado rojo oscuro sobre fondo amarillento (aspecto de nuez moscada). Micro: congestión, hemorragia y necrosis centrolobulillar, con hepatocitos periportales esteatósicos. Dx: congestión pasiva crónica hepática (hígado en nuez moscada) por IC derecha.',
       imgs: [
-        im('R1/s038_1', 'macro', 'Hígado de estasis: reticulado rojizo sobre áreas amarillentas (nuez moscada)'),
+        im('R1/s038_1', 'macro', 'Hígado de estasis: reticulado rojizo sobre áreas amarillentas (nuez moscada)', { marcas: [{t: 'circ', x: 45, y: 55, r: 13, txt: 'rojo + amarillo'}] }),
         im('R1/s039_1', 'micro', 'Hiperemia pasiva con necrosis hemorrágica centrolobulillar'),
       ],
       confunde: ['cirrosis', 'esteatosis'],
@@ -1152,7 +1152,7 @@ const tbc: Tema = {
       clave: 'Se VE el material extraño dentro o junto a las células gigantes; no hay caseosis.',
       teoria: 'No es inmunitario: es una reacción a cuerpo extraño. Ej.: suturas, talco en cirugías; el tofo gotoso es un ejemplo de reacción similar.',
       respuesta: 'Micro: hilos de sutura rodeados por macrófagos y células gigantes multinucleadas de tipo cuerpo extraño, con fibrosis y sin necrosis caseosa. Dx: granuloma a cuerpo extraño.',
-      imgs: [im('R1/s041_1', 'micro', 'Granuloma por hilos de sutura (cuerpo extraño)')],
+      imgs: [im('R1/s041_1', 'micro', 'Granuloma por hilos de sutura (cuerpo extraño)', { marcas: [{t: 'circ', x: 70, y: 25, r: 11, txt: 'hilos de sutura', ly: 8}, {t: 'circ', x: 50, y: 62, r: 9, txt: 'célula gigante', ly: 46}] })],
       confunde: ['tbc-secundaria', 'tofo-gotoso'],
     },
   ],

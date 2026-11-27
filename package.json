@@ -10,7 +10,7 @@
     "preview": "vite preview --port 4792",
     "imgs": "python tools/build_imgs.py",
     "check": "esbuild tools/check.ts --bundle --platform=node --format=esm --alias:@=./src --outfile=node_modules/.tmp/check.mjs --log-level=warning && node node_modules/.tmp/check.mjs",
-    "pdf": "node tools/build-pdfs.mjs"
+    "pdf": "node tools/build-pdfs.mjs && python tools/comprimir_pdf.py"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",

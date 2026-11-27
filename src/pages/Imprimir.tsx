@@ -2,7 +2,8 @@ import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { ERAS, imgUrl } from '@/data';
 import type { Enf, Img, NodoMapa, Tema } from '@/data/tipos';
-import { ORIGEN } from '@/components/Imagen';
+import { useState } from 'react';
+import { Marcas, ORIGEN } from '@/components/Imagen';
 import { Rich, Inline } from '@/components/Rich';
 
 /* Apunte A4 por ERA. Orden por bloque: mapa → introducción breve → láminas (macro, micro, dx, clave) → cuadros.
@@ -40,10 +41,14 @@ function PMapa({ n, nivel = 0 }: { n: NodoMapa; nivel?: number }) {
 }
 
 function PImg({ img }: { img: Img }) {
+  const [asp, setAsp] = useState(4 / 3);
   return (
     <figure className="pf">
       <div className="pf__m">
-        <img src={imgUrl(img.src)} alt={img.pie} />
+        <span className="pf__l">
+          <img src={imgUrl(img.src)} alt={img.pie} onLoad={(e) => setAsp(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || 4 / 3)} />
+          <Marcas img={img} aspecto={asp} />
+        </span>
         <span className={`pf__o ${ORIGEN[img.origen].clase}`} title={ORIGEN[img.origen].label}><i /></span>
         <span className="pf__t">{img.tipo === 'clinica' ? 'CLÍNICA' : img.tipo.toUpperCase()}</span>
       </div>

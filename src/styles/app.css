@@ -183,9 +183,11 @@ html[data-tema='claro'] .rich strong { color: var(--rosa-2); }
 
 /* Figura con origen */
 .fig { margin: 0; }
-.fig__marco { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; border-radius: 14px; overflow: hidden; cursor: zoom-in; }
-.fig__marco img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #0a0d14; }
-.fig--chica .fig__marco img { max-height: 260px; }
+.fig__marco { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; padding: 0; border: 0; background: #0a0d14; border-radius: 14px; overflow: hidden; cursor: zoom-in; }
+/* El lienzo toma exactamente el tamaño de la imagen: así las anotaciones coinciden siempre. */
+.fig__lienzo { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.fig__lienzo img { display: block; max-width: 100%; width: auto; height: auto; max-height: 520px; object-fit: contain; }
+.fig--chica .fig__lienzo img { max-height: 260px; }
 .fig figcaption { font-size: 14px; color: var(--tinta-2); margin-top: 6px; }
 .fig figcaption small { display: block; color: var(--tinta-3); font-size: 12px; }
 .fig__tipo { position: absolute; left: 8px; top: 8px; background: rgba(13, 19, 33, 0.82); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 6px; }

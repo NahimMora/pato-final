@@ -21,7 +21,7 @@ export function PuntoOrigen({ origen, conTexto }: { origen: Origen; conTexto?: b
 
 const TIPO: Record<string, string> = { macro: 'MACRO', micro: 'MICRO', cito: 'CITO', clinica: 'CLÍNICA', esquema: 'ESQUEMA' };
 
-function Marcas({ img, aspecto }: { img: Img; aspecto: number }) {
+export function Marcas({ img, aspecto }: { img: Img; aspecto: number }) {
   if (!img.marcas?.length) return null;
   const H = 100 / aspecto;
   const Y = (y: number) => (y * H) / 100;
@@ -79,13 +79,15 @@ export function Imagen({ img, ciega, sinMarcas, chica }: Props) {
   return (
     <figure className={`fig ${chica ? 'fig--chica' : ''}`}>
       <button type="button" className="fig__marco" onClick={() => setAbierta(true)} aria-label="Ampliar imagen">
-        <img
-          src={imgUrl(img.src)}
-          alt={ciega ? 'Imagen para identificar' : img.pie}
-          loading="lazy"
-          onLoad={(e) => setAspecto(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || 4 / 3)}
-        />
-        {!sinMarcas && !ciega && <Marcas img={img} aspecto={aspecto} />}
+        <span className="fig__lienzo">
+          <img
+            src={imgUrl(img.src)}
+            alt={ciega ? 'Imagen para identificar' : img.pie}
+            loading="lazy"
+            onLoad={(e) => setAspecto(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || 4 / 3)}
+          />
+          {!sinMarcas && !ciega && <Marcas img={img} aspecto={aspecto} />}
+        </span>
         <span className="fig__tipo">{TIPO[img.tipo]}</span>
         <PuntoOrigen origen={img.origen} />
       </button>

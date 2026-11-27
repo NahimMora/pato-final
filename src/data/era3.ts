@@ -183,7 +183,7 @@ const utero: Tema = {
       respuesta: 'Macro: útero con pared miometrial engrosada, con múltiples pequeñas cavidades de contenido hemorrágico. Micro: glándulas endometriales con su estroma entre los haces de músculo liso del miometrio. Dx: adenomiosis (endometriosis interna).',
       imgs: [
         im('R3/p02_4', 'macro', 'Adenomiosis: focos hemorrágicos dentro del miometrio'),
-        im('R3/p02_5', 'micro', 'Adenomiosis: glándulas y estroma endometrial entre haces musculares'),
+        im('R3/p02_5', 'micro', 'Adenomiosis: glándulas y estroma endometrial entre haces musculares', { marcas: [{t: 'circ', x: 55, y: 62, r: 22, txt: 'glándula + estroma'}, {t: 'txt', x: 16, y: 12, txt: 'músculo liso'}] }),
         im('FEM/s079_1', 'macro', 'Útero con adenomiosis (y mioma)'),
       ],
       confunde: ['leiomioma', 'ca-endometrioide'],
@@ -197,7 +197,7 @@ const utero: Tema = {
       respuesta: 'Macro: útero con tejido pardo-rojizo, friable, hemorrágico, que ocupa la cavidad endometrial e infiltra el miometrio. Micro: glándulas atípicas apiñadas, back to back, sin estroma interpuesto. Dx: carcinoma endometrioide (adenocarcinoma de endometrio).',
       imgs: [
         im('R3/p03_1', 'macro', 'Carcinoma endometrioide ocupando la cavidad'),
-        im('R3/p03_2', 'micro', 'Carcinoma endometrioide: glándulas back to back'),
+        im('R3/p03_2', 'micro', 'Carcinoma endometrioide: glándulas back to back', { marcas: [{t: 'circ', x: 50, y: 50, r: 20, txt: 'back to back', ly: 20}] }),
         im('FEM/s090_1', 'macro', 'Carcinoma de endometrio + mioma subseroso'),
         im('FEM/s084_1', 'micro', 'Endometrioide grado 1 y grado 3 infiltrando el miometrio'),
       ],
@@ -218,7 +218,7 @@ const utero: Tema = {
     },
   ],
   preguntas: [
-    { id: 'ut-f56', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 56`, enunciado: 'Mujer de 45 años con metrorragia; histerectomía. Las alteraciones de la imagen (glándulas y estroma endometrial en el miometrio) corresponden a:', opciones: ['Endometriosis interna (adenomiosis)', 'Leiomioma', 'Adenoma', 'Hiperplasia de endometrio', 'Adenocarcinoma de endometrio'], correcta: 0, explica: 'Endometrio dentro del miometrio = adenomiosis.', img: im('R3/p02_5', 'micro', 'Adenomiosis') },
+    { id: 'ut-f56', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 56`, enunciado: 'Mujer de 45 años con metrorragia; histerectomía. Las alteraciones de la imagen (glándulas y estroma endometrial en el miometrio) corresponden a:', opciones: ['Endometriosis interna (adenomiosis)', 'Leiomioma', 'Adenoma', 'Hiperplasia de endometrio', 'Adenocarcinoma de endometrio'], correcta: 0, explica: 'Endometrio dentro del miometrio = adenomiosis.', img: im('R3/p02_5', 'micro', 'Adenomiosis', { marcas: [{t: 'circ', x: 55, y: 62, r: 22, txt: 'glándula + estroma'}, {t: 'txt', x: 16, y: 12, txt: 'músculo liso'}] }) },
     { id: 'ut-f81', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 81`, enunciado: 'Paciente con hiperplasia compleja con atipia y adenocarcinoma endometrioide bien diferenciado. ¿Qué afirmación sobre los factores de riesgo es correcta?', opciones: ['El VPH es el principal factor de riesgo del cáncer endometrial', 'La hiperplasia SIN atipia tiene alto riesgo de adenocarcinoma', 'La menarca temprana y la menopausia tardía son los principales factores', 'La obesidad, la diabetes y la hipertensión son factores de riesgo para adenocarcinoma endometrial', 'El antecedente de mola es el factor de riesgo'], correcta: 3, explica: 'Tríada clásica (obesidad, HTA, DBT) por hiperestrogenismo. El VPH es del cuello; el riesgo alto es de la hiperplasia CON atipia.' },
     { id: 'ut-1', tipo: 'mc', origen: 'nueva', enunciado: 'Nódulos uterinos blancos, arremolinados; micro: haces de músculo liso sin atipia. Nombre exacto:', opciones: ['Adenomiosis', 'Leiomiosarcoma', 'Leiomioma', 'Carcinoma endometrioide'], correcta: 2, explica: 'Neoplasia benigna de músculo liso = leiomioma.' },
     { id: 'ut-d1', tipo: 'dev', origen: 'nueva', enunciado: 'Describí macro y micro del carcinoma endometrioide y nombrá sus factores de riesgo.', explica: 'Lámina del repaso.', modelo: 'Macro: tejido pardo-rojizo, hemorrágico, friable, polipoide, que ocupa la cavidad endometrial e infiltra el miometrio. Micro: glándulas atípicas apiñadas back to back, sin estroma interpuesto. Factores de riesgo: hiperestrogenismo (obesidad, anovulación, tamoxifeno), diabetes, HTA, nuliparidad; precursor: hiperplasia endometrial con atipia.' },
@@ -271,7 +271,7 @@ const ovario: Tema = {
       teoria: 'Benignos = 80% de los tumores de ovario.',
       respuesta: 'Macro: formación quística unilocular, de pared fina, lisa y translúcida, con contenido líquido claro, sin papilas. Micro: revestimiento de epitelio cilíndrico ciliado tipo tubárico sin atipias. Dx: cistoadenoma seroso de ovario.',
       imgs: [
-        im('R3/p03_3', 'macro', 'Cistoadenoma: quiste de pared lisa y translúcida'),
+        im('R3/p03_3', 'macro', 'Cistoadenoma: quiste de pared lisa y translúcida', { marcas: [{t: 'circ', x: 45, y: 40, r: 18, txt: 'pared lisa', ly: 14}] }),
         im('FEM/s127_2', 'macro', 'Cistoadenoma abierto'),
         im('FEM/s131_2', 'micro', 'Revestimiento de tipo epitelio tubárico'),
       ],
@@ -284,7 +284,7 @@ const ovario: Tema = {
       clave: 'PAPILAS sin invasión = borderline.',
       teoria: 'Excelente pronóstico. Puede haber implantes peritoneales.',
       respuesta: 'Macro: formación quística con múltiples excrecencias papilares en su superficie. Micro: papilas revestidas por epitelio con atipia leve, sin invasión estromal. Dx: tumor borderline (seroso papilar) de ovario.',
-      imgs: [im('R3/p04_1', 'macro', 'Tumor borderline: papilas (aspecto papilar)'), im('FEM/s139_1', 'macro', 'Aspecto papilar')],
+      imgs: [im('R3/p04_1', 'macro', 'Tumor borderline: papilas (aspecto papilar)', { marcas: [{t: 'circ', x: 70, y: 40, r: 17, txt: 'papilas', ly: 14}] }), im('FEM/s139_1', 'macro', 'Aspecto papilar')],
       confunde: ['cistoadenoma', 'cistoadenocarcinoma'],
     },
     {
@@ -294,7 +294,7 @@ const ovario: Tema = {
       clave: 'SÓLIDO + necrosis + hemorragia = cistoadenocarcinoma.',
       teoria: 'Seroso (70% de los malignos, BRCA-1, siembra peritoneal, ascitis) y mucinoso (K-ras). Clínica silenciosa, diagnóstico tardío. CA-125.',
       respuesta: 'Macro: masa ovárica voluminosa, sólido-quística, multinodular, con áreas de hemorragia y necrosis. Micro: proliferación papilar y glandular con marcada atipia que invade el estroma. Dx: cistoadenocarcinoma (seroso) de ovario.',
-      imgs: [im('R3/p03_4', 'macro', 'Cistoadenocarcinoma: masa sólida con hemorragia'), im('FEM/s136_1', 'macro', 'Cistoadenocarcinoma'), im('FEM/s136_2', 'macro', 'Cistoadenocarcinoma abierto: áreas sólidas')],
+      imgs: [im('R3/p03_4', 'macro', 'Cistoadenocarcinoma: masa sólida con hemorragia', { marcas: [{t: 'circ', x: 50, y: 60, r: 22, txt: 'masa sólida', ly: 30}] }), im('FEM/s136_1', 'macro', 'Cistoadenocarcinoma'), im('FEM/s136_2', 'macro', 'Cistoadenocarcinoma abierto: áreas sólidas')],
       confunde: ['borderline', 'cistoadenoma'],
     },
     {
@@ -304,7 +304,7 @@ const ovario: Tema = {
       clave: 'Sebo + pelos (+ dientes). En la mujer: benigno.',
       teoria: 'Mujer joven. Benigno salvo componente neuronal inmaduro. Complicación: torsión.',
       respuesta: 'Macro: formación quística ovárica con contenido sebáceo amarillento y pelos. Micro: tejidos maduros de las tres hojas: epitelio escamoso con anexos, tejido adiposo, cartílago y tiroides. Dx: teratoma quístico maduro (quiste dermoide) de ovario.',
-      imgs: [im('R3/p05_1', 'macro', 'Teratoma quístico maduro: sebo y pelos'), im('R3/p05_2', 'micro', 'Teratoma: tejido adiposo, cartílago y tiroides'), im('R2/s012_1', 'macro', 'Teratoma quístico abierto (repaso ERA 2)')],
+      imgs: [im('R3/p05_1', 'macro', 'Teratoma quístico maduro: sebo y pelos'), im('R3/p05_2', 'micro', 'Teratoma: tejido adiposo, cartílago y tiroides', { marcas: [{t: 'txt', x: 57, y: 50, txt: 'adiposo'}, {t: 'txt', x: 84, y: 24, txt: 'cartílago'}, {t: 'txt', x: 14, y: 72, txt: 'tiroides'}] }), im('R2/s012_1', 'macro', 'Teratoma quístico abierto (repaso ERA 2)')],
       confunde: ['cistoadenoma', 'teratoma-testicular'],
     },
   ],
@@ -331,7 +331,7 @@ const ovario: Tema = {
   ],
   preguntas: [
     { id: 'ov-f60', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 60 / 92 / 136`, enunciado: 'Mujer de 20 años con tumor ovárico quístico de 10 cm que contiene pelos, uñas y material sebáceo; histología: piel, cartílago, cerebro y epitelio glandular benignos. Diagnóstico:', opciones: ['Condroma', 'Adenoma', 'Teratoma', 'Teratocarcinoma', 'Hamartoma'], correcta: 2, explica: 'Teratoma quístico maduro (quiste dermoide), benigno.' },
-    { id: 'ov-f57', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 57`, enunciado: 'Observe la imagen de ovario (masa sólida con hemorragia y necrosis) y marque la opción correcta:', opciones: ['Mola hidatiforme', 'Cistoadenoma', 'Mioma', 'Teratoma', 'Cistoadenocarcinoma de ovario'], correcta: 4, explica: 'Masa sólida con necrosis y hemorragia = maligno.', img: im('R3/p03_4', 'macro', 'Tumor de ovario') },
+    { id: 'ov-f57', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 57`, enunciado: 'Observe la imagen de ovario (masa sólida con hemorragia y necrosis) y marque la opción correcta:', opciones: ['Mola hidatiforme', 'Cistoadenoma', 'Mioma', 'Teratoma', 'Cistoadenocarcinoma de ovario'], correcta: 4, explica: 'Masa sólida con necrosis y hemorragia = maligno.', img: im('R3/p03_4', 'macro', 'Tumor de ovario', { marcas: [{t: 'circ', x: 50, y: 60, r: 22, txt: 'masa sólida', ly: 30}] }) },
     { id: 'ov-1', tipo: 'mc', origen: 'nueva', enunciado: 'Quiste ovárico con papilas en la pared interna, sin invasión del estroma:', opciones: ['Cistoadenoma', 'Tumor borderline', 'Cistoadenocarcinoma', 'Teratoma'], correcta: 1, explica: 'Liso → papilas → sólido: papilas = borderline.' },
     { id: 'ov-d1', tipo: 'dev', origen: 'nueva', enunciado: 'Clasificá los tumores epiteliales de ovario y diferenciá su macro.', explica: 'Final 2018 + repaso.', modelo: 'Según el epitelio: serosos (tipo trompa, líquido claro) y mucinosos (tipo endocérvix, moco); según el comportamiento: cistoadenoma benigno (quiste de pared lisa, fina, translúcida), borderline o de bajo potencial maligno (papilas, sin invasión) y cistoadenocarcinoma maligno (masa sólido-quística con necrosis y hemorragia). El maligno más frecuente es el cistoadenocarcinoma seroso.' },
   ],
@@ -378,7 +378,7 @@ const mama: Tema = {
       micro: 'Numerosos émbolos tumorales en los LINFÁTICOS DE LA DERMIS (permeación vascular linfática dérmica).',
       clave: 'Piel de naranja + no lactancia + NO mejora con ATB.',
       respuesta: 'Clínica: mama aumentada, eritematosa y dura, con piel de naranja y retracción del pezón. Micro: émbolos tumorales en linfáticos dérmicos. Dx: carcinoma inflamatorio de mama.',
-      imgs: [im('MAM/s019_1', 'clinica', 'Carcinoma inflamatorio: piel de naranja'), im('MAM/s019_2', 'clinica', 'Signos del cáncer inflamatorio')],
+      imgs: [im('MAM/s019_1', 'clinica', 'Carcinoma inflamatorio: piel de naranja'), im('MAM/s019_2', 'esquema', 'Signos del cáncer inflamatorio')],
       confunde: ['mastitis'],
     },
     {
@@ -465,7 +465,7 @@ const pene: Tema = {
       respuesta: 'Macro: glande deformado por una masa infiltrante, ulcerada y friable. Micro: nidos de células escamosas atípicas que invaden el estroma con perlas córneas. Dx: carcinoma epidermoide invasor de pene.',
       imgs: [
         im('R3/p06_4', 'macro', 'Carcinoma de pene: glande deformado por masa infiltrante ulcerada'),
-        im('R3/p06_5', 'micro', 'Carcinoma epidermoide de pene: perlas córneas'),
+        im('R3/p06_5', 'micro', 'Carcinoma epidermoide de pene: perlas córneas', { marcas: [{t: 'circ', x: 50, y: 25, r: 11, txt: 'perla córnea', ly: 6}, {t: 'circ', x: 85, y: 50, r: 9}] }),
         im('MAS/s008_2', 'macro', 'Carcinoma de pene de patrón papilar'),
       ],
       confunde: ['bowen', 'condiloma'],
@@ -597,7 +597,7 @@ const testiculo: Tema = {
       respuesta: 'Macro: testículo reemplazado por un nódulo sólido, homogéneo, blanquecino, bien delimitado, sin hemorragia ni necrosis. Micro: células grandes de citoplasma claro y nucléolo prominente, en nidos separados por tabiques fibrosos con linfocitos. Dx: seminoma.',
       imgs: [
         im('R3/p08_1', 'macro', 'Seminoma: nódulo homogéneo blanquecino'),
-        im('R3/p08_2', 'micro', 'Seminoma: células claras y tabique con linfocitos'),
+        im('R3/p08_2', 'micro', 'Seminoma: células claras y tabique con linfocitos', { marcas: [{t: 'circ', x: 50, y: 25, r: 10, txt: 'tabique con linfocitos', ly: 8}, {t: 'circ', x: 75, y: 82, r: 10, txt: 'células claras', ly: 66}] }),
         im('MAS/s023_3', 'macro', 'Seminoma: masa carnosa homogénea, bien delimitada'),
         im('MAS/s023_5', 'micro', 'Seminoma: células grandes con nucléolos e infiltrado linfocítico'),
       ],
@@ -842,7 +842,7 @@ const linfomas: Tema = {
       respuesta: 'Clínica: niño con gran masa mandibular. Micro: proliferación difusa de linfocitos monótonos medianos con macrófagos de citoplasma claro intercalados (cielo estrellado). Dx: linfoma de Burkitt (endémico).',
       imgs: [
         im('R3/p12_3', 'clinica', 'Linfoma de Burkitt endémico: masa mandibular en un niño'),
-        im('R3/p12_5', 'micro', 'Burkitt: cielo estrellado'),
+        im('R3/p12_5', 'micro', 'Burkitt: cielo estrellado', { marcas: [{t: 'circ', x: 47, y: 40, r: 5, txt: 'estrella', ly: 20}, {t: 'circ', x: 75, y: 55, r: 5}] }),
         im('R3/p12_4', 'micro', 'Burkitt: macrófago con cuerpos tingibles (mayor aumento)'),
         im('LIN/s041_1', 'micro', 'Patrón en cielo estrellado'),
       ],
@@ -921,7 +921,7 @@ const tiroides: Tema = {
       clave: 'Los núcleos: claros + surcos + pseudoinclusiones (+ psamomas).',
       teoria: 'Mujeres, radiación. Metástasis linfática (ganglios cervicales). Mejor pronóstico. Final 29: «el cáncer de mejor pronóstico de la tiroides = papilar».',
       respuesta: 'Macro: nódulo tiroideo bien delimitado con formaciones papilares en su interior. Micro: papilas con eje fibrovascular revestidas por células con núcleos claros en vidrio esmerilado, superpuestos, con surcos y pseudoinclusiones, y cuerpos de psamoma. Dx: carcinoma papilar de tiroides.',
-      imgs: [im('R3/p09_1', 'macro', 'Carcinoma papilar de tiroides: lesión con papilas'), im('R3/p09_2', 'micro', 'Carcinoma papilar: papilas y núcleos claros (Anita la huerfanita)')],
+      imgs: [im('R3/p09_1', 'macro', 'Carcinoma papilar de tiroides: lesión con papilas'), im('R3/p09_2', 'micro', 'Carcinoma papilar: papilas y núcleos claros (Anita la huerfanita)', { marcas: [{t: 'circ', x: 52, y: 45, r: 12, txt: 'papila', ly: 24}] })],
     },
   ],
   cuadros: [

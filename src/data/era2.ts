@@ -83,7 +83,7 @@ const neoplasias: Tema = {
         im('R2/s006_2', 'micro', 'Papiloma: proyecciones digitiformes con eje conectivo (panorámica)'),
         im('R2/s006_3', 'esquema', 'Esquema del papiloma escamoso: eje fibrovascular + epitelio'),
         im('R2/s032_3', 'macro', 'Papiloma escamoso de la cavidad oral'),
-        im('R2/s032_4', 'micro', 'Papiloma escamoso (panorámica)'),
+        im('R2/s032_4', 'micro', 'Papiloma escamoso (panorámica)', { marcas: [{t: 'circ', x: 60, y: 35, r: 15, txt: 'eje conectivo', ly: 12}] }),
       ],
     },
     {
@@ -177,7 +177,7 @@ const neoplasias: Tema = {
       teoria: 'Boca (95% de los malignos; tabaco y alcohol; VPH-16 en base de lengua/amígdala), esófago (tercio medio), cuello uterino, pene, piel, pulmón.',
       respuesta: 'Micro: nidos y cordones de queratinocitos atípicos que infiltran el estroma, con perlas córneas. Dx: carcinoma epidermoide bien diferenciado invasor.',
       imgs: [
-        im('R2/s035_1', 'micro', 'Carcinoma epidermoide bien diferenciado: perlas córneas'),
+        im('R2/s035_1', 'micro', 'Carcinoma epidermoide bien diferenciado: perlas córneas', { marcas: [{t: 'circ', x: 12, y: 62, r: 9, txt: 'perla córnea', lx: 16, ly: 44}, {t: 'circ', x: 37, y: 88, r: 9}] }),
         im('NEO/s058_1', 'micro', 'Piel normal vs. carcinoma epidermoide bien diferenciado'),
         im('NEO/s059_1', 'micro', 'Carcinoma epidermoide mal diferenciado'),
         im('R2/s034_2', 'clinica', 'Carcinoma epidermoide de lengua'),
@@ -283,7 +283,7 @@ const cardiovascular: Tema = {
       clave: 'Pared rosada homogénea y luz estrecha.',
       teoria: 'En el riñón: nefroesclerosis benigna → riñones pequeños de superficie finamente granular.',
       respuesta: 'Micro: arteriolas con pared engrosada por depósito hialino homogéneo eosinófilo y luz reducida. Dx: arterioloesclerosis hialina (HTA benigna / diabetes).',
-      imgs: [im('R2/s014_2', 'micro', 'Arteriola con hialinosis: pared rosada homogénea'), im('R2/s059_2', 'micro', 'Arterioloesclerosis hialina renal')],
+      imgs: [im('R2/s014_2', 'micro', 'Arteriola con hialinosis: pared rosada homogénea'), im('R2/s059_2', 'micro', 'Arterioloesclerosis hialina renal', { marcas: [{t: 'circ', x: 42, y: 27, r: 18, txt: 'pared hialina', ly: 8}] })],
       confunde: ['arteriolo-hiperplasica'],
     },
     {
@@ -321,7 +321,7 @@ const cardiovascular: Tema = {
       imgs: [
         im('R2/s022_2', 'macro', 'Verrugas reumáticas en la línea de cierre (flechas) + micro'),
         im('VAL/s010_1', 'macro', 'A vegetaciones · B cuerpo de Aschoff · C estenosis mitral · D cuerdas · E estenosis aórtica'),
-        im('R2/s028_2', 'macro', 'Estenosis mitral «en boca de pescado»'),
+        im('VAL/s011_1c', 'macro', 'Estenosis mitral «en boca de pescado» (recorte de la diapositiva)', { marcas: [{t: 'circ', x: 50, y: 50, r: 18, txt: 'boca de pescado', ly: 18}] }),
       ],
       confunde: ['endocarditis-infecciosa', 'etnb'],
     },
@@ -420,7 +420,6 @@ const valvulopatias: Tema = {
     {
       titulo: 'Qué produce cada una',
       texto: '**Estenosis aórtica**: VI con hipertrofia concéntrica → luego dilatación; ↓ gasto → **angina, síncope, disnea**, hipotensión.\n\n**Estenosis mitral**: sobrecarga de la **aurícula izquierda** → dilatación con **fibrilación auricular y trombos** (tromboembolia) → congestión pulmonar e **HTP** → hipertrofia y dilatación del corazón derecho. Signo de **Ortner** (disfonía por compresión del laríngeo recurrente), hemoptisis.\n\n**Insuficiencia mitral**: aguda (rotura de músculo papilar en IAM, prolapso) o crónica; sobrecarga de volumen de AI y VI.\n\n**Prolapso mitral («en paracaídas»)**: degeneración mixomatosa; asociado a **Marfan**; generalmente asintomático (hallazgo de soplo/eco); 3% se complica (endocarditis, insuficiencia mitral, arritmias).',
-      img: im('VAL/s003_1', 'esquema', 'Cuadro de valvulopatías de la clase de Ortiz'),
     },
   ],
   enfs: [
@@ -431,9 +430,9 @@ const valvulopatias: Tema = {
       teoria: '2.ª valvulopatía en frecuencia. Consecuencias: dilatación de AI, fibrilación auricular, trombos y embolias, HTP, IC derecha.',
       respuesta: 'Macro: válvula mitral con valvas engrosadas y fibrosas, fusión de las comisuras y orificio reducido «en boca de pescado»; cuerdas tendinosas engrosadas y acortadas. Dx: estenosis mitral reumática.',
       imgs: [
-        im('R2/s028_2', 'macro', 'Estenosis mitral en boca de pescado'),
+        im('VAL/s011_1c', 'macro', 'Estenosis mitral en boca de pescado: orificio en ojal por fusión de comisuras', { marcas: [{t: 'circ', x: 50, y: 50, r: 18, txt: 'boca de pescado', ly: 18}] }),
         im('R2/s029_1', 'macro', 'Fiebre reumática: vegetaciones, Aschoff, estenosis mitral, cuerdas engrosadas, estenosis aórtica'),
-        im('VAL/s008_1', 'macro', 'Boca de pescado (vista auricular)'),
+        im('VAL/s009_2', 'macro', 'Calcificación del anillo mitral: nódulos pétreos en la base de las valvas (flechas)'),
       ],
       confunde: ['estenosis-aortica', 'fiebre-reumatica'],
     },
@@ -446,6 +445,7 @@ const valvulopatias: Tema = {
       imgs: [
         im('R2/s030_2', 'macro', 'Estenosis aórtica cálcica en válvula tricúspide'),
         im('R2/s030_1', 'macro', 'Estenosis aórtica: válvula normal calcificada vs. bicúspide'),
+        im('VAL/s017_2', 'macro', 'Estenosis aórtica cálcica: nódulos en los senos (flecha)'),
       ],
       confunde: ['estenosis-mitral'],
     },
@@ -455,7 +455,7 @@ const valvulopatias: Tema = {
       clave: '«En paracaídas»; asintomático, hallazgo de soplo.',
       teoria: '3% se complica con endocarditis infecciosa, insuficiencia mitral o arritmias.',
       respuesta: 'Macro: válvula mitral con valvas redundantes que abomban hacia la aurícula izquierda («en paracaídas»). Dx: prolapso de la válvula mitral.',
-      imgs: [im('VAL/s022_1', 'macro', 'Prolapso mitral «en paracaídas»')],
+      imgs: [im('VAL/s022_1', 'esquema', 'Diapositiva de Ortiz: prolapso mitral (enfermedad de Barlow)')],
     },
   ],
   cuadros: [
@@ -551,7 +551,7 @@ const digestivo: Tema = {
       clave: 'Doble capa oncocítica + tejido linfoide.',
       teoria: 'Adenoma monomorfo más común; solo en parótida. Antes «cistoadenoma papilar linfomatoso».',
       respuesta: 'Micro: espacios quísticos y papilas revestidos por doble capa de células oncocíticas eosinófilas, con estroma linfoide con centros germinativos. Dx: tumor de Warthin (parótida).',
-      imgs: [im('R2/s036_1', 'clinica', 'Tumoración parotídea'), im('R2/s036_2', 'micro', 'Warthin: epitelio oncocítico en doble capa'), im('R2/s036_3', 'micro', 'Warthin: papilas con estroma linfoide')],
+      imgs: [im('R2/s036_1', 'clinica', 'Tumoración parotídea'), im('R2/s036_2', 'micro', 'Warthin: epitelio oncocítico en doble capa', { marcas: [{t: 'circ', x: 30, y: 30, r: 10, txt: 'epitelio oncocítico', ly: 47}, {t: 'circ', x: 63, y: 55, r: 9, txt: 'tejido linfoide', ly: 88}] }), im('R2/s036_3', 'micro', 'Warthin: papilas con estroma linfoide')],
       confunde: ['adenoma-pleomorfo'],
     },
     {
@@ -612,7 +612,7 @@ const digestivo: Tema = {
       imgs: [
         im('R2/s046_1', 'macro', 'Adenocarcinoma intestinal: tumor exofítico con úlcera central'),
         im('R2/s046_2', 'macro', 'Linitis plástica: pared engrosada sin pliegues'),
-        im('R2/s046_3', 'micro', 'Células en anillo de sello'),
+        im('R2/s046_3', 'micro', 'Células en anillo de sello', { marcas: [{t: 'circ', x: 75, y: 58, r: 8, txt: 'anillo de sello', ly: 36}] }),
         im('R2/s047_1', 'macro', 'Linitis plástica (carcinoma difuso infiltrante)'),
         im('R2/s048_1', 'micro', 'Adenocarcinoma gástrico de tipo intestinal'),
       ],
@@ -642,7 +642,7 @@ const digestivo: Tema = {
       clave: 'Glándulas atípicas «back to back» que invaden; distal en servilletero.',
       teoria: 'El cáncer más frecuente del tubo digestivo. Rectosigmoides 40%. Variante mucinosa y en anillo de sello: peor pronóstico. Metástasis: hígado, pulmón. Final: anemia ferropénica + hemicolectomía derecha + lesión vegetante ulcerada = adenocarcinoma.',
       respuesta: 'Macro: lesión anular ulcerada de bordes elevados que estenosa la luz colónica (en servilletero). Micro: glándulas atípicas de células cilíndricas altas, back to back, que infiltran la pared. Dx: adenocarcinoma de colon.',
-      imgs: [im('R2/s051_1', 'macro', 'Adenocarcinoma de colon: polipoide, anular y que atraviesa la pared'), im('R2/s052_1', 'micro', 'Adenocarcinoma invasor (panorámica)'), im('R2/s053_1', 'micro', 'Glándulas atípicas back to back'), im('DIG/s080_1', 'macro', 'Metástasis hepáticas')],
+      imgs: [im('R2/s051_1', 'macro', 'Adenocarcinoma de colon: polipoide, anular y que atraviesa la pared'), im('R2/s052_1', 'micro', 'Adenocarcinoma invasor (panorámica)'), im('R2/s053_1', 'micro', 'Glándulas atípicas back to back', { marcas: [{t: 'circ', x: 50, y: 74, r: 16, txt: 'back to back', ly: 48}] }), im('DIG/s080_1', 'macro', 'Metástasis hepáticas')],
       confunde: ['adenoma-colon'],
     },
   ],
@@ -749,7 +749,7 @@ const renal: Tema = {
       clave: 'Granular y chico = benigna; picadura de pulga = maligna.',
       teoria: 'HTA benigna vs. maligna (≥ 200/120 mmHg).',
       respuesta: 'Macro: riñón de tamaño disminuido con superficie finamente granular. Micro: arteriolas con engrosamiento hialino, glomérulos esclerosados y atrofia tubular. Dx: nefroesclerosis benigna (HTA).',
-      imgs: [im('R2/s059_1', 'macro', 'Nefroesclerosis benigna: superficie granular'), im('R2/s058_1', 'macro', 'Nefroesclerosis maligna: picadura de pulga'), im('R2/s057_2', 'micro', 'Glomeruloesclerosis y arteriolas engrosadas')],
+      imgs: [im('R2/s059_1', 'macro', 'Nefroesclerosis benigna: superficie granular'), im('R2/s058_1', 'macro', 'Nefroesclerosis maligna: picadura de pulga', { marcas: [{t: 'circ', x: 40, y: 45, r: 12, txt: 'picadura de pulga', ly: 14}] }), im('R2/s057_2', 'micro', 'Glomeruloesclerosis y arteriolas engrosadas')],
       confunde: ['arteriolo-hialina'],
     },
     {
@@ -777,7 +777,7 @@ const renal: Tema = {
       clave: 'Amarillo oro (macro) + células claras con red vascular fina (micro).',
       teoria: 'Tabaco, obesidad, HTA, von Hippel-Lindau. Tríada: dolor lumbar + masa + hematuria. Invade la vena renal; metástasis a pulmón y hueso.',
       respuesta: 'Macro: masa sólida amarillo oro, bien delimitada con seudocápsula, con focos de hemorragia y necrosis en el polo renal. Micro: nidos de células de citoplasma claro separados por una fina red vascular. Dx: carcinoma renal de células claras.',
-      imgs: [im('R2/s061_1', 'macro', 'Carcinoma de células claras: nódulo amarillo oro'), im('R2/s061_2', 'micro', 'Células claras con red vascular (panorámica)'), im('R2/s061_3', 'micro', 'Células de citoplasma claro (mayor aumento)')],
+      imgs: [im('R2/s061_1', 'macro', 'Carcinoma de células claras: nódulo amarillo oro', { marcas: [{t: 'circ', x: 45, y: 68, r: 26, txt: 'nódulo amarillo oro', ly: 44}] }), im('R2/s061_2', 'micro', 'Células claras con red vascular (panorámica)'), im('R2/s061_3', 'micro', 'Células de citoplasma claro (mayor aumento)', { marcas: [{t: 'circ', x: 50, y: 50, r: 15, txt: 'células claras'}] })],
     },
     {
       id: 'wilms', nombre: 'Tumor de Wilms (nefroblastoma)', alias: ['wilms', 'nefroblastoma'], organo: 'Riñón (niño)', origen: 'Tumor embrionario renal, el más frecuente del niño.',
@@ -823,7 +823,7 @@ const renal: Tema = {
     { id: 'ren-f11', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 11`, enunciado: '¿Qué vía de infección y agente son los más comunes en la ITU?', opciones: ['Canalicular ascendente – S. aureus', 'Hematógena – Pseudomonas', 'Hematógena – S. pneumoniae', 'Canalicular ascendente – Proteus', 'Canalicular ascendente – Escherichia coli'], correcta: 4, explica: 'La mayoría son ascendentes por E. coli.' },
     { id: 'ren-f47', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 47 / 70`, enunciado: 'Hombre de 47 años con hemoptisis, hematuria y oliguria; cilindros hemáticos; la biopsia renal muestra semilunas epiteliales. Diagnóstico:', opciones: ['LES', 'Síndrome de Goodpasture', 'Falla renal aguda reversible', 'Granulomatosis de Wegener', 'IRC'], correcta: 1, explica: 'Anticuerpos anti-membrana basal → pulmón + GN rápidamente progresiva con semilunas.' },
     { id: 'ren-f93', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 93`, enunciado: 'Síndrome nefrítico con insuficiencia renal rápidamente progresiva. Lesión característica en la biopsia:', opciones: ['Glomeruloesclerosis nodular', 'GN proliferativa difusa', 'GN membranosa en asa de alambre', 'GN proliferativa extracapilar con semilunas', 'GN endocapilar'], correcta: 3, explica: 'Semilunas = GNRP.' },
-    { id: 'ren-f51', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 51`, enunciado: 'Varón con lesión renal en TC; nefrectomía: nódulo amarillo, bien delimitado; micro de células claras. Opción correcta:', opciones: ['Mioma', 'Hidronefrosis', 'Carcinoma renal de células claras (maligno)', 'Adenoma', 'Riñón poliquístico'], correcta: 2, explica: 'Amarillo oro + células claras con red vascular.', img: im('R2/s061_1', 'macro', 'Carcinoma de células claras') },
+    { id: 'ren-f51', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 51`, enunciado: 'Varón con lesión renal en TC; nefrectomía: nódulo amarillo, bien delimitado; micro de células claras. Opción correcta:', opciones: ['Mioma', 'Hidronefrosis', 'Carcinoma renal de células claras (maligno)', 'Adenoma', 'Riñón poliquístico'], correcta: 2, explica: 'Amarillo oro + células claras con red vascular.', img: im('R2/s061_1', 'macro', 'Carcinoma de células claras', { marcas: [{t: 'circ', x: 45, y: 68, r: 26, txt: 'nódulo amarillo oro', ly: 44}] }) },
     { id: 'ren-f35', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 35`, enunciado: 'Varón de 65 años con poliquistosis renal en hemodiálisis hace 6 años. Complicación más probable de la falla renal crónica:', opciones: ['Hiperplasia celular aislada', 'Bocio multinodular', 'Osteodistrofia renal', 'Atrofia adrenal', 'Microadenoma pituitario'], correcta: 2, explica: 'IRC → hiperparatiroidismo secundario y osteodistrofia renal.' },
     { id: 'ren-f65', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 65`, enunciado: 'Varón de 38 años con dolor abdominal intenso irradiado a la ingle y hematuria a la mañana siguiente. Diagnóstico:', opciones: ['Riñón poliquístico', 'Carcinoma renal', 'Cistitis aguda', 'Litiasis ureteral', 'Hidronefrosis'], correcta: 3, explica: 'Cólico renal irradiado a la ingle + hematuria.' },
     { id: 'ren-d1', tipo: 'dev', origen: 'ortiz', fuente: 'Repaso 2.ª ERA · diap. 61', enunciado: 'Describí la macro y la micro del carcinoma de células claras.', explica: 'Consigna del repaso.', modelo: 'Macro: nódulo sólido amarillo oro, bien circunscripto, con seudocápsula; puede presentar cambios quísticos y hemorragia. Micro: células neoplásicas de citoplasma claro dispuestas en nidos y trabéculas sobre una red vascular fina en «chicken-wire».' },

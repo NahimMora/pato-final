@@ -9,7 +9,7 @@ ALIAS={'R1':'REPASO___1º_ERA_PATOLOGIA_2026','R1b':'REPASO_1RA_ERA','R2':'REPAS
  'LIN':'LINFOMAS','TIR':'Patologias_tiroides_y_paratiroides','OSE':'Patologias_oseas','A1':'A1','A2':'A2','A3':'A3'}
 refs=set()
 for f in glob.glob(ROOT+'/src/data/*.ts'):
-    refs|=set(re.findall(r"im\('([A-Za-z0-9]+/[sp]\d+_\d+)'",open(f,encoding='utf-8').read()))
+    refs|=set(re.findall(r"im\('([A-Za-z0-9]+/[sp]\d+_\d+[a-z]?)'",open(f,encoding='utf-8').read()))
 miss=[];n=0
 for r in sorted(refs):
     a,file=r.split('/')
@@ -24,4 +24,8 @@ for r in sorted(refs):
         im=im.convert('RGBA'); bg=Image.new('RGB',im.size,'white'); bg.paste(im,mask=im.split()[-1]); im=bg
     else: im=im.convert('RGB')
     im.thumbnail((1400,1400)); im.save(out,'WEBP',quality=80); n+=1
-print(f'{len(refs)} refs, {n} nuevas, faltan: {miss}')
+usados={os.path.normcase(os.path.normpath(f'{ROOT}/public/img/{r}.webp')) for r in refs}
+borrados=0
+for f in glob.glob(ROOT+'/public/img/*/*.webp'):
+    if os.path.normcase(os.path.normpath(f)) not in usados: os.remove(f); borrados+=1
+print(f'{len(refs)} refs, {borrados} sin uso borradas, {n} nuevas, faltan: {miss}')
