@@ -295,3 +295,35 @@ html[data-tema='claro'] .rich strong { color: var(--rosa-2); }
 .resultados { list-style: none; padding: 0; display: grid; gap: 8px; margin-top: 14px; }
 .resultados a { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--capa); border: 1px solid var(--linea); text-decoration: none; color: var(--tinta) !important; }
 .resultados small { color: var(--tinta-3); }
+
+/* Instalar como app */
+.inst-btn { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--rosa); background: var(--rosa-f); color: var(--rosa); font-weight: 700; font-size: 14.5px; cursor: pointer; white-space: nowrap; }
+.inst-btn span { font-size: 18px; line-height: 1; }
+@media (max-width: 420px) { .inst-btn { padding: 0 11px; font-size: 13.5px; } }
+.inst-tarjeta { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; margin: 22px 0 6px; padding: 16px 18px; border-radius: 20px; background: linear-gradient(135deg, var(--rosa-f), var(--azul-f)); border: 1px solid var(--linea); }
+.inst-tarjeta img { border-radius: 14px; }
+.inst-tarjeta h2 { margin: 0 0 4px !important; font-size: 26px !important; }
+.inst-tarjeta p { margin: 0; }
+@media (max-width: 520px) { .inst-tarjeta { grid-template-columns: auto 1fr; } .inst-tarjeta .btn { grid-column: 1 / -1; } }
+.inst-dlg { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--linea); border-radius: 22px; background: var(--capa); color: var(--tinta); font: 400 16.5px/1.55 var(--texto); }
+.inst-dlg::backdrop { background: rgb(5 8 15 / 0.7); backdrop-filter: blur(3px); }
+.inst-dlg__in { padding: 22px 22px 14px; }
+.inst-dlg h2, .inst-dlg h3 { font-family: var(--titulo); font-weight: 800; line-height: 1.05; margin: 0; }
+.inst-dlg h2 { font-size: 28px; }
+.inst-dlg__cab { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.inst-dlg__cab img { border-radius: 14px; flex: none; }
+.inst-dlg__sub { font-size: 22px; margin: 16px 0 8px !important; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.inst-tuyo { font: 700 12px var(--texto); text-transform: uppercase; letter-spacing: 0.08em; color: var(--verde); background: var(--verde-f); border-radius: 999px; padding: 3px 9px; }
+.inst-pasos { list-style: none; counter-reset: p; margin: 0; padding: 0; display: grid; gap: 10px; }
+.inst-pasos li { counter-increment: p; position: relative; padding: 10px 12px 10px 50px; background: var(--capa-2); border-radius: 14px; }
+.inst-pasos li::before { content: counter(p); position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--rosa); color: var(--fondo); font-weight: 800; font-size: 15px; }
+.inst-pasos--chico li { font-size: 15px; padding-top: 8px; padding-bottom: 8px; }
+.inst-ico { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 4px; border: 1px solid var(--linea); border-radius: 7px; background: var(--capa); color: var(--azul); font-size: 15px; vertical-align: -3px; }
+.inst-desc { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 4px; border-top: 1px solid var(--linea); }
+.inst-desc .btn { padding-top: 8px; padding-bottom: 8px; }
+.inst-barra { flex: 1 1 200px; height: 10px; border-radius: 999px; background: var(--capa-2); overflow: hidden; }
+.inst-barra i { display: block; height: 100%; background: var(--rosa); transition: width .2s; }
+.inst-ok { color: var(--verde); font-weight: 700; }
+.inst-otros { margin: 8px 0 0; }
+.inst-otros summary { cursor: pointer; font-weight: 700; color: var(--azul); padding: 6px 0; }
+.inst-otros h4 { margin: 12px 0 6px; }

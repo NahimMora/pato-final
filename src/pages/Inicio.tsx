@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ERAS, LAMINAS, temaPorId } from '@/data';
 import { DIAS, diaActual, fechaCorta, fechaLarga, hoyISO, repasosDe } from '@/lib/cronograma';
 import { toggleDia, useEstado } from '@/lib/store';
+import { TarjetaInstalar } from '@/components/InstalarApp';
 
 export function Inicio() {
   const est = useEstado();
@@ -57,6 +58,8 @@ export function Inicio() {
           </p>
         )}
       </section>
+
+      <TarjetaInstalar />
 
       <section className="inicio-grid">
         {ERAS.map((e) => (

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { BotonInstalar } from './InstalarApp';
 
 const SECCIONES = [
   { to: '/', label: 'Hoy', icon: '◉', end: true },
@@ -35,6 +36,7 @@ export function Shell() {
               </NavLink>
             ))}
           </nav>
+          <BotonInstalar />
           <Link to="/buscar" className="nx-icono" aria-label="Buscar patología" title="Buscar">
             ⌕
           </Link>
