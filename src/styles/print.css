@@ -1,12 +1,12 @@
-/* Apunte impreso: A4, fondo blanco, azul y rosa suaves, imágenes a color. Pocas tintas oscuras de fondo. */
-@page { size: A4 portrait; margin: 11mm 11mm 13mm; }
-@page horizontal { size: A4 landscape; margin: 10mm 11mm 12mm; }
+/* Apunte impreso: A4 vertical, contenido corrido (sin saltos de página forzados) para no desperdiciar papel.
+   Fondo blanco, azul y rosa suaves, imágenes a color. Pocas tintas oscuras de fondo. */
+@page { size: A4 portrait; margin: 9mm 9mm 11mm; }
 html[data-tema='impreso'], html[data-tema='impreso'] body { background: #fff; color-scheme: light; }
 .pr {
   --az: #2c5fb0; --az-2: #234c8f; --az-f: #eef4fd; --ro: #c2436e; --ro-f: #fff1f6; --li: #6c4fb0; --li-f: #f3effb; --ve: #23825a; --ve-f: #eaf7f0; --or: #a26a00; --or-f: #fdf5e3; --ti: #1b2a4e; --ti-2: #4f5f86; --li-n: #d6e0f2;
   font: 9.6pt/1.36 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   color: var(--ti);
-  max-width: 188mm;
+  max-width: 192mm;
   margin: 0 auto;
   --o-rojo: #ff4d5e; --o-violeta: #a970ff; --o-azul: #3f8cff; --o-gris: #9aa3b5;
 }
@@ -16,15 +16,15 @@ html[data-tema='impreso'], html[data-tema='impreso'] body { background: #fff; co
 .pr p { margin: 0 0 2mm; }
 .pr ul, .pr ol { margin: 0 0 2mm; padding-left: 5mm; }
 
-.pr-portada { border-bottom: 3px solid var(--ro); padding-bottom: 5mm; margin-bottom: 5mm; }
+.pr-portada { border-bottom: 3px solid var(--ro); padding-bottom: 3mm; margin-bottom: 4mm; }
 .pr-kicker { font-size: 8.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ro); font-weight: 800; }
-.pr-portada h1 { font-size: 34pt; color: var(--az-2); margin: 2mm 0 1mm; }
+.pr-portada h1 { font-size: 30pt; color: var(--az-2); margin: 1mm 0 1mm; }
 .pr-sub { color: var(--ti-2); font-size: 10.5pt; }
-.pr-como { background: var(--az-f); border-radius: 3mm; padding: 3mm 4mm; margin: 3mm 0; }
+.pr-como { background: var(--az-f); border-radius: 3mm; padding: 2.5mm 3.5mm; margin: 2.5mm 0; }
 .pr-leyenda { display: flex; flex-wrap: wrap; gap: 4mm; font-size: 8.5pt; }
-.pr-portada h3 { font-size: 16pt; color: var(--ro); margin: 3mm 0 1mm; }
-.pr-indice { list-style: none; padding: 0; columns: 2; column-gap: 8mm; }
-.pr-indice li { padding: 1mm 0; border-bottom: 1px dotted var(--li-n); break-inside: avoid; }
+.pr-portada h3 { font-size: 15pt; color: var(--ro); margin: 2mm 0 1mm; }
+.pr-indice { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 8mm; }
+.pr-indice li { padding: 0.6mm 0; border-bottom: 1px dotted var(--li-n); break-inside: avoid; }
 .pr-indice span { display: inline-block; min-width: 11mm; color: var(--ro); font-weight: 800; }
 .pr-indice small { color: var(--ti-2); }
 
@@ -33,8 +33,9 @@ html[data-tema='impreso'], html[data-tema='impreso'] body { background: #fff; co
 .pr .o-rojo i { background: var(--o-rojo); } .pr .o-violeta i { background: var(--o-violeta); } .pr .o-azul i { background: var(--o-azul); } .pr .o-gris i { background: var(--o-gris); }
 
 /* Mapa impreso */
-.pr-general { break-before: page; }
-.pr-general h2, .pt__cab h2 { font-size: 22pt; color: var(--az-2); margin-bottom: 3mm; }
+.pr-general { margin-bottom: 5mm; }
+.pr-general h2 { font-size: 20pt; color: var(--az-2); margin-bottom: 2mm; break-after: avoid; }
+.pt__cab h2 { font-size: 20pt; color: var(--az-2); }
 .pm__caja { border: 0.4mm solid var(--li-n); border-radius: 2mm; padding: 1.2mm 2.5mm; background: #fff; display: flex; flex-direction: column; break-inside: avoid; }
 .pm__caja span { color: var(--ti-2); font-size: 8.6pt; }
 .pm.n0 > .pm__caja { background: var(--az-2); border-color: var(--az-2); text-align: center; }
@@ -51,30 +52,37 @@ html[data-tema='impreso'], html[data-tema='impreso'] body { background: #fff; co
 .pm.t-oro > .pm__caja { border-color: var(--or); background: var(--or-f); }
 
 /* Tema */
-.pt { break-before: page; }
-.pt__cab { display: flex; gap: 4mm; align-items: center; border-bottom: 2px solid var(--az); padding-bottom: 2mm; margin-bottom: 3mm; }
+/* Cada tema sigue a continuación del anterior: sin hoja nueva, solo una línea de separación. */
+.pt { margin-top: 6mm; padding-top: 1mm; }
+.pt__cab { display: flex; gap: 4mm; align-items: center; border-bottom: 2px solid var(--az); padding-bottom: 1.5mm; margin-bottom: 2.5mm; break-after: avoid; break-inside: avoid; }
 .pt__num { background: var(--ro); color: #fff; font: 800 15pt 'Big Shoulders Display Variable', sans-serif; border-radius: 2.5mm; padding: 1mm 3mm; }
 .pt__sis { font-size: 8pt; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ro); font-weight: 800; margin: 0; }
-.pt__mapa { margin-bottom: 3mm; }
-.p-ojo { background: var(--ro-f); border-left: 1mm solid var(--ro); padding: 2mm 3mm; border-radius: 0 2mm 2mm 0; margin-bottom: 3mm; font-size: 8.8pt; }
-.p-intro { background: var(--az-f); border-radius: 3mm; padding: 2.5mm 3.5mm; margin-bottom: 4mm; }
-.p-intro h3 { font-size: 13pt; color: var(--az-2); margin-bottom: 1mm; }
+.pt__mapa { margin-bottom: 2.5mm; }
+.p-ojo { background: var(--ro-f); border-left: 1mm solid var(--ro); padding: 1.8mm 3mm; border-radius: 0 2mm 2mm 0; margin-bottom: 2.5mm; font-size: 8.8pt; }
+.p-intro { background: var(--az-f); border-radius: 3mm; padding: 2.2mm 3.2mm; margin-bottom: 3mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.p-intro h3 { font-size: 13pt; color: var(--az-2); margin-bottom: 1mm; break-after: avoid; }
 .p-intro p:last-child, .p-intro ul:last-child { margin-bottom: 0; }
 
-/* Lámina */
-.pl { break-inside: avoid; border: 0.4mm solid var(--li-n); border-radius: 3mm; padding: 3mm; margin-bottom: 4mm; }
-.pl__cab { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 2mm; }
+/* Lámina: el título y las imágenes van siempre juntos; el texto puede seguir en la hoja siguiente
+   (así no quedan medias hojas en blanco). Con una sola imagen: imagen a la izquierda, texto a la derecha. */
+.pl { border: 0.4mm solid var(--li-n); border-radius: 3mm; padding: 2.5mm; margin-bottom: 3mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pl__cab { display: flex; align-items: baseline; gap: 3mm; margin-bottom: 1.8mm; }
+.pl__top { break-inside: avoid; }
+.pl--1 { break-inside: avoid; }
+.pl__lado { display: flex; gap: 3.5mm; align-items: flex-start; }
+.pl__lado > .pl__imgs { flex: 0 0 82mm; margin-bottom: 0; }
+.pl__lado > .pl__d { flex: 1; grid-template-columns: 15mm 1fr; }
 .pl__n { color: #fff; background: var(--az); border-radius: 1.5mm; padding: 0.4mm 2mm; font-weight: 800; font-size: 9pt; }
 .pl__cab h4 { font-size: 16pt; color: var(--ro); }
 .pl__cab small { color: var(--ti-2); margin-left: auto; }
-.pl__imgs { display: grid; gap: 2.5mm; margin-bottom: 2.5mm; }
+.pl__imgs { display: grid; gap: 2.5mm; margin-bottom: 2mm; break-inside: avoid; }
 .pl__imgs.c2 { grid-template-columns: 1fr 1fr; }
 .pl__imgs.c3 { grid-template-columns: 1fr 1fr 1fr; }
 .pf { margin: 0; }
 .pf__m { position: relative; background: #f4f6fa; border-radius: 2mm; overflow: hidden; display: flex; justify-content: center; }
 .pf__l { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
 .pf__m img { display: block; max-width: 100%; width: auto; height: auto; max-height: 54mm; }
-.pl__imgs.c1 .pf__m img { max-height: 72mm; }
+.pl__imgs.c1 .pf__m img { max-height: 70mm; }
 .pl__imgs.c3 .pf__m img { max-height: 44mm; }
 .pr .marcas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pr .marcas circle, .pr .marcas rect, .pr .marcas line { fill: none; stroke: #ffd84d; stroke-width: 2px; vector-effect: non-scaling-stroke; }
@@ -89,17 +97,23 @@ html[data-tema='impreso'], html[data-tema='impreso'] body { background: #fff; co
 .pl__d dd { margin: 0; }
 .k-macro { background: #fde3c8; color: #7a3c00; } .k-micro { background: #e4e0ff; color: #3a2b9c; } .k-dx { background: var(--az-f); color: var(--az-2); } .k-clave { background: var(--ro-f); color: var(--ro); } .k-teo { background: #f1f3f8; color: var(--ti-2); }
 
-.p-cuadro { break-inside: avoid; margin: 3mm 0 4mm; }
-.p-cuadro h4, .rr h3 { font-size: 13pt; color: var(--az-2); margin-bottom: 1.5mm; }
+/* Cuadros: pueden partirse entre hojas (fila por fila, el encabezado se repite). */
+.p-cuadro { margin: 2.5mm 0 3mm; }
+.p-cuadro h4, .rr h3 { font-size: 13pt; color: var(--az-2); margin-bottom: 1.5mm; break-after: avoid; }
+.p-cuadro thead, .rr thead { display: table-header-group; }
 .p-cuadro table, .rr table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
 .p-cuadro th, .rr thead th { background: var(--az-f); color: var(--az-2); text-align: left; padding: 1.2mm 1.8mm; font-size: 7.6pt; text-transform: uppercase; letter-spacing: .04em; border-bottom: 0.4mm solid var(--az); }
 .p-cuadro td, .rr td, .rr tbody th { border-bottom: 0.3mm solid var(--li-n); padding: 1.1mm 1.8mm; vertical-align: top; }
 .p-cuadro td:first-child { color: var(--ro); font-weight: 700; }
 .p-cuadro tr, .rr tr { break-inside: avoid; }
 
-/* Repaso rápido: A4 horizontal */
-.pr-repaso { page: horizontal; break-before: page; }
-.pr-repaso h2 { font-size: 24pt; color: var(--ro); }
-.rr { break-inside: avoid; margin: 3mm 0 4mm; }
-.rr tbody th { color: var(--ro); text-align: left; width: 34mm; }
+/* Repaso rápido: también A4 vertical y seguido del último tema */
+.pr-repaso { margin-top: 7mm; border-top: 3px solid var(--ro); padding-top: 2mm; }
+.pr-repaso h2 { font-size: 22pt; color: var(--ro); break-after: avoid; }
+.pr-repaso > .pr-sub { margin-bottom: 1mm; }
+.rr { margin: 2.5mm 0 3mm; }
+.rr table { font-size: 7.9pt; table-layout: fixed; }
+.rr thead th:nth-child(1) { width: 30mm; } .rr thead th:nth-child(4) { width: 46mm; }
+.rr td, .rr tbody th { padding: 0.9mm 1.4mm; }
+.rr tbody th { color: var(--ro); text-align: left; }
 .rr td:last-child { color: #13234a; font-weight: 700; }

@@ -7,7 +7,7 @@ import { Marcas, ORIGEN } from '@/components/Imagen';
 import { Rich, Inline } from '@/components/Rich';
 
 /* Apunte A4 por ERA. Orden por bloque: mapa → introducción breve → láminas (macro, micro, dx, clave) → cuadros.
-   Al final: mapas de repaso rápido (A4 horizontal). Prioridad: MACRO, MICRO, DIAGNÓSTICO. */
+   Al final: mapas de repaso rápido. Todo en A4 vertical y corrido, sin hojas nuevas por tema, para no desperdiciar papel. Prioridad: MACRO, MICRO, DIAGNÓSTICO. */
 
 const PRIO: Record<string, number> = { repaso: 0, ortiz: 1, catedra: 2, externa: 3 };
 /** Hasta 3 imágenes por patología: primero las de repasos, con macro y micro si existen. */
@@ -59,10 +59,10 @@ function PImg({ img }: { img: Img }) {
 
 function PLamina({ e, n }: { e: Enf; n: string }) {
   const imgs = elegirImgs(e);
-  return (
-    <article className="pl">
-      <header className="pl__cab"><span className="pl__n">{n}</span><h4>{e.nombre}</h4><small>{e.organo}</small></header>
-      {imgs.length > 0 && <div className={`pl__imgs c${imgs.length}`}>{imgs.map((i) => <PImg key={i.src} img={i} />)}</div>}
+  const uno = imgs.length === 1;
+  const cab = <header className="pl__cab"><span className="pl__n">{n}</span><h4>{e.nombre}</h4><small>{e.organo}</small></header>;
+  const figs = imgs.length > 0 && <div className={`pl__imgs c${imgs.length}`}>{imgs.map((i) => <PImg key={i.src} img={i} />)}</div>;
+  const datos = (
       <dl className="pl__d">
         {e.macro && <><dt className="k-macro">MACRO</dt><dd>{e.macro}</dd></>}
         {e.micro && <><dt className="k-micro">MICRO</dt><dd>{e.micro}</dd></>}
@@ -70,8 +70,11 @@ function PLamina({ e, n }: { e: Enf; n: string }) {
         <dt className="k-clave">CLAVE</dt><dd>{e.clave}</dd>
         {e.teoria && <><dt className="k-teo">TEORÍA</dt><dd>{e.teoria}</dd></>}
       </dl>
-    </article>
   );
+  /* Una imagen: imagen a la izquierda y texto al lado (lámina entera, no se parte).
+     Varias: título + imágenes juntos en un bloque; el texto puede seguir en la hoja siguiente. */
+  if (uno) return <article className="pl pl--1">{cab}<div className="pl__lado">{figs}{datos}</div></article>;
+  return <article className="pl"><div className="pl__top">{cab}{figs}</div>{datos}</article>;
 }
 
 function PTema({ t }: { t: Tema }) {

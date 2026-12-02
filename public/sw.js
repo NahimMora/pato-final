@@ -1,7 +1,7 @@
 // Service worker de Pato Final: permite instalar la app y usarla sin internet.
 // - Páginas: red primero (para tener siempre la última versión), caché si no hay conexión.
 // - JS, CSS, fuentes, imágenes y PDF: caché primero, se guardan a medida que se abren.
-const VERSION = 'pato-v1';
+const VERSION = 'pato-v2';
 const BASE = new URL('./', self.location).href;
 const NUCLEO = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
