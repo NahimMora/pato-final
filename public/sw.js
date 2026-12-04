@@ -1,7 +1,7 @@
 // Service worker de Pato Final: permite instalar la app y usarla sin internet.
 // - Páginas: red primero (para tener siempre la última versión), caché si no hay conexión.
 // - JS, CSS, fuentes, imágenes y PDF: caché primero, se guardan a medida que se abren.
-const VERSION = 'pato-v2';
+const VERSION = 'pato-v3';
 const BASE = new URL('./', self.location).href;
 const NUCLEO = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
@@ -32,9 +32,24 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Imágenes y PDF: se sirven desde la caché y se actualizan en segundo plano (por si se corrige una lámina).
+  // PDF: red primero (siempre la última versión), caché si no hay conexión.
+  if (/\/pdf\//.test(req.url)) {
+    e.respondWith(
+      caches.open(VERSION).then((c) =>
+        fetch(req)
+          .then((r) => {
+            if (r.ok && r.type === 'basic') c.put(req, r.clone());
+            return r;
+          })
+          .catch(() => c.match(req, { ignoreSearch: true })),
+      ),
+    );
+    return;
+  }
+
+  // Imágenes: se sirven desde la caché y se actualizan en segundo plano (por si se corrige una lámina).
   // JS/CSS con hash: caché primero.
-  const actualizable = /\/(img|pdf)\//.test(req.url);
+  const actualizable = /\/img\//.test(req.url);
   e.respondWith(
     caches.open(VERSION).then((c) =>
       c.match(req).then((enCache) => {

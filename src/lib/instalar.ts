@@ -1,4 +1,5 @@
 import { ERAS, imgUrl } from '@/data';
+import { pdfUrl } from './pdf';
 import { useSyncExternalStore } from 'react';
 
 // Evento que Chrome/Edge/Samsung Internet disparan cuando la página se puede instalar.
@@ -61,7 +62,7 @@ export function useInstalacion() {
 
 // ---- Descarga completa para usar sin internet ----
 
-export const CACHE = 'pato-v1'; // debe coincidir con VERSION en public/sw.js
+export const CACHE = 'pato-v3'; // debe coincidir con VERSION en public/sw.js
 
 /** Todas las URLs de contenido: imágenes de todas las láminas/diapositivas y los 3 PDF. */
 export function urlsContenido(): string[] {
@@ -69,7 +70,7 @@ export function urlsContenido(): string[] {
   const re = /"([A-Za-z0-9]+\/[sp]\d+_\d+[a-z]?)"/g;
   for (const m of JSON.stringify(ERAS).matchAll(re)) srcs.add(m[1]);
   const urls = [...srcs].map(imgUrl);
-  for (const n of [1, 2, 3]) urls.push(`pdf/Patologia_ERA${n}.pdf`);
+  for (const n of [1, 2, 3]) urls.push(pdfUrl(n));
   return urls.map((u) => new URL(u, location.href.split('#')[0]).href);
 }
 

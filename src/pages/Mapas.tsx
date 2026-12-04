@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ERAS } from '@/data';
 import { Mapa } from '@/components/Mapa';
+import { pdfNombre, pdfUrl } from '@/lib/pdf';
 
 export function Mapas() {
   const [era, setEra] = useState(1);
@@ -13,15 +14,15 @@ export function Mapas() {
 
       <section className="pdfs">
         <h2>Apuntes imprimibles (A4)</h2>
-        <p className="tenue chico">Un apunte por ERA: índice, mapa general y, por bloque, mapa → introducción breve → láminas con macro, micro y diagnóstico → cuadros. Al final, mapas de repaso rápido.</p>
+        <p className="tenue chico">Un apunte por ERA, en A4 corrido (sin hojas en blanco): descargalo e imprimilo desde el archivo. Incluye índice, mapa general y, por bloque, mapa → introducción breve → láminas con macro, micro y diagnóstico → cuadros. Al final, mapas de repaso rápido.</p>
         <div className="inicio-grid">
           {ERAS.map((x) => (
             <div key={x.n} className={`tarjeta era-${x.n}`}>
               <span className="kicker">PDF</span>
               <h3>Patología — {x.titulo}</h3>
               <div className="fila">
-                <a className="btn btn--pri" href={`pdf/Patologia_ERA${x.n}.pdf`} target="_blank" rel="noreferrer">Abrir PDF</a>
-                <Link className="btn" to={`/imprimir/${x.n}`}>Ver para imprimir</Link>
+                <a className="btn btn--pri" href={pdfUrl(x.n)} download={pdfNombre(x.n)}>Descargar PDF</a>
+                <a className="btn" href={pdfUrl(x.n)} target="_blank" rel="noreferrer">Abrir</a>
               </div>
             </div>
           ))}
