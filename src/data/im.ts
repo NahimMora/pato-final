@@ -9,6 +9,7 @@ export const FUENTES: Record<string, { origen: Origen; nombre: string; unidad: '
   GOTA: { origen: 'ortiz', nombre: '3-GOTA (Ortiz)', unidad: 'diap.' },
   IC: { origen: 'ortiz', nombre: 'Insuf cardiaca (Ortiz)', unidad: 'diap.' },
   IAM: { origen: 'ortiz', nombre: 'CARDIOPATI isquemica IAM (Ortiz)', unidad: 'diap.' },
+  EX2: { origen: 'ortiz', nombre: '1.º Examen 2.ª ERA (Ortiz, año anterior)', unidad: 'diap.' },
   VAL: { origen: 'ortiz', nombre: 'valvulo (Ortiz)', unidad: 'diap.' },
   NEO: { origen: 'ortiz', nombre: 'NEOPLASIA 2026 (Ortiz)', unidad: 'diap.' },
   DIG: { origen: 'ortiz', nombre: 'DIGESTIVO (Ortiz)', unidad: 'diap.' },

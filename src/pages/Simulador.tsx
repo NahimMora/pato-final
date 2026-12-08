@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ERAS, LAMINAS, PREGUNTAS, TEMAS, enfPorId, norm, type Lamina } from '@/data';
+import { dichoDe } from '@/data/profe';
 import { TarjetaPractica, Leyenda } from './TemaPage';
 import { Imagen } from '@/components/Imagen';
 import { PreguntaMC } from '@/components/Bloques';
@@ -37,6 +38,12 @@ function mezclaConfundibles(ls: Lamina[]): Lamina[] {
   return out;
 }
 
+/** Láminas de las patologías que la profe marcó hasta ese nivel; si mostró imágenes puntuales, solo esas. */
+function enNivel(l: Lamina, max: number) {
+  const n = dichoDe(l.enf)?.nivel;
+  return !!n && n <= max && (!!l.img.profe || !l.enf.imgs.some((i) => i.profe));
+}
+
 export function Simulador() {
   const [sp, setSp] = useSearchParams();
   const modo = (sp.get('modo') as Modo) || 'ident';
@@ -44,11 +51,12 @@ export function Simulador() {
   const sistema = sp.get('sis') || '';
   const temaId = sp.get('tema') || '';
   const soloRepaso = sp.get('rep') === '1';
+  const prof = Number(sp.get('prof')) || 0;
   const set = (k: string, v: string) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); if (k === 'era') { n.delete('sis'); n.delete('tema'); } setSp(n, { replace: true }); };
 
   const filtradas = useMemo(
-    () => LAMINAS.filter((l) => (era === 'todas' || String(l.enf.tema.era) === era) && (!sistema || l.enf.tema.sistema === sistema) && (!temaId || l.enf.tema.id === temaId) && (!soloRepaso || l.img.origen === 'repaso')),
-    [era, sistema, temaId, soloRepaso],
+    () => LAMINAS.filter((l) => (era === 'todas' || String(l.enf.tema.era) === era) && (!sistema || l.enf.tema.sistema === sistema) && (!temaId || l.enf.tema.id === temaId) && (!soloRepaso || l.img.origen === 'repaso') && (!prof || enNivel(l, prof))),
+    [era, sistema, temaId, soloRepaso, prof],
   );
   const sistemas = [...new Set(TEMAS.filter((t) => era === 'todas' || String(t.era) === era).map((t) => t.sistema))];
   const temaSel = TEMAS.find((t) => t.id === temaId);
@@ -76,6 +84,14 @@ export function Simulador() {
             <select value={sistema} onChange={(e) => set('sis', e.target.value)}>
               <option value="">Todos</option>
               {sistemas.map((s) => <option key={s}>{s}</option>)}
+            </select>
+          </label>
+          <label>Lo que toma Ortiz
+            <select value={prof || ''} onChange={(e) => set('prof', e.target.value)}>
+              <option value="">Todo</option>
+              <option value="1">Solo indispensable</option>
+              <option value="2">Indispensable + entra</option>
+              <option value="3">+ lo de su repaso</option>
             </select>
           </label>
           {temaSel && <span className="chip on">Tema: {temaSel.titulo} <button type="button" onClick={() => set('tema', '')} aria-label="Quitar filtro de tema">×</button></span>}

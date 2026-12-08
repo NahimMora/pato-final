@@ -4,7 +4,7 @@ from PIL import Image
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EX=ROOT+'/_extract'
 ALIAS={'R1':'REPASO___1º_ERA_PATOLOGIA_2026','R1b':'REPASO_1RA_ERA','R2':'REPASO_2_ERA','R3':'PATO_REPASO_ERA3',
- 'GOTA':'3_GOTA','IC':'Insuf_cardiaca','IAM':'CARDIOPATI_isquemica_IAM','VAL':'valvulo','NEO':'NEOPLASIA_2026',
+ 'GOTA':'3_GOTA','IC':'Insuf_cardiaca','IAM':'CARDIOPATI_isquemica_IAM','EX2':'EXAMEN_2ERA','VAL':'valvulo','NEO':'NEOPLASIA_2026',
  'DIG':'DIGESTIVO','REN':'RIN_ON','FEM':'PATOLOGIA_FEMENINA','MAM':'PATOLOGIA_MAMARIA','MAS':'MASCULINO','PIEL':'PIEL',
  'LIN':'LINFOMAS','TIR':'Patologias_tiroides_y_paratiroides','OSE':'Patologias_oseas','A1':'A1','A2':'A2','A3':'A3'}
 refs=set()

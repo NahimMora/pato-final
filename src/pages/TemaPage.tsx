@@ -6,6 +6,7 @@ import { Mapa } from '@/components/Mapa';
 import { Rich, Inline } from '@/components/Rich';
 import { Imagen, PuntoOrigen } from '@/components/Imagen';
 import { Campo, PreguntaDev, PreguntaMC, Tabla } from '@/components/Bloques';
+import { DichoProfe, EtiquetaProfe } from '@/components/Profe';
 import { marcarPaso, registrarLamina, TIPOS_ERROR, type TipoError } from '@/lib/store';
 
 const PASOS = ['Mapa', 'Para entenderlo', 'Macro y micro', 'Práctica visual', 'Evaluación'];
@@ -73,7 +74,7 @@ function PasoMapa({ t }: { t: Tema }) {
           <ul className="pistas">
             {t.enfs.map((e) => (
               <li key={e.id}>
-                <Link to={`?paso=3#${e.id}`}><b>{e.nombre}</b></Link>
+                <Link to={`?paso=3#${e.id}`}><b>{e.nombre}</b></Link> <EtiquetaProfe e={e} />
                 <span>{e.origen}</span>
                 <span className="pistas__clave">🔑 {e.clave}</span>
               </li>
@@ -93,7 +94,7 @@ function PasoEntender({ t }: { t: Tema }) {
       <div className="diapo">
         {s.img && <div className="diapo__img"><Imagen img={s.img} /></div>}
         <div className="diapo__txt">
-          <p className="kicker">{k + 1} / {t.entender.length}</p>
+          <p className="kicker">{k + 1} / {t.entender.length}{s.power && ' · Teoría del PowerPoint de Ortiz'}</p>
           <h2>{s.titulo}</h2>
           <Rich t={s.texto} />
         </div>
@@ -116,6 +117,7 @@ export function Lamina({ e, sinMarcas, soloRepaso }: { e: Enf; sinMarcas?: boole
         <h3>{e.nombre}</h3>
         <p className="tenue">{e.origen} · <i>{e.organo}</i></p>
       </header>
+      <DichoProfe e={e} />
       {imgs.length > 0 ? (
         <div className={`lamina__imgs n${Math.min(imgs.length, 3)}`}>
           {imgs.map((im) => <Imagen key={im.src + im.pie} img={im} sinMarcas={sinMarcas} />)}
@@ -222,6 +224,7 @@ export function TarjetaPractica({ e, img, lamKey, modo = 'ident', onSig }: { e: 
       ) : (
         <div className="practica__resp">
           <p className="practica__dx">{e.nombre}</p>
+          <p><EtiquetaProfe e={e} /></p>
           <p className="chico tenue">{e.organo} · {img.pie}</p>
           {modo === 'ident' && (
             <>

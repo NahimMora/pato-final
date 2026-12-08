@@ -117,3 +117,7 @@ html[data-tema='impreso'], html[data-tema='impreso'] body { background: #fff; co
 .rr td, .rr tbody th { padding: 0.9mm 1.4mm; }
 .rr tbody th { color: var(--ro); text-align: left; }
 .rr td:last-child { color: #13234a; font-weight: 700; }
+
+.pl__prof { font-size: 7pt; font-weight: 800; text-transform: uppercase; border: 0.3mm solid currentColor; border-radius: 3mm; padding: 0.3mm 2mm; color: var(--ti-2); white-space: nowrap; }
+.pl__prof.n1 { background: var(--ro); color: #fff; }
+.pl__d .k-profe { background: var(--ro); color: #fff; }

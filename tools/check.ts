@@ -1,5 +1,8 @@
 import { ERAS, ENFS, PREGUNTAS, TEMAS, LAMINAS } from '../src/data';
 import type { NodoMapa } from '../src/data/tipos';
+import { DICHOS } from '../src/data/profe';
+import { EXAMENES } from '../src/data/examenes';
+import { CLAVES_POWER } from '../src/data/power';
 import { existsSync } from 'node:fs';
 const err: string[] = [];
 const ids = new Set<string>();
@@ -15,7 +18,18 @@ for (const p of PREGUNTAS) {
 }
 const imgs = [...TEMAS.flatMap((t) => [...t.enfs.flatMap((e) => e.imgs), ...t.entender.flatMap((s) => (s.img ? [s.img] : [])), ...t.preguntas.flatMap((p) => (p.img ? [p.img] : []))])];
 for (const i of imgs) if (!existsSync(`public/img/${i.src}.webp`)) err.push('falta imagen ' + i.src);
+for (const d of DICHOS) {
+  const e = ENFS.find((x) => x.id === d.enf);
+  if (!e) err.push('profe: enf inexistente ' + d.enf);
+  for (const s of d.imgs ?? []) if (!e?.imgs.some((i) => i.src === s)) err.push(`profe: ${d.enf} no tiene la imagen ${s}`);
+}
+if (new Set(DICHOS.map((d) => d.enf)).size !== DICHOS.length) err.push('profe: enf repetida');
+for (const c of EXAMENES.flatMap((x) => x.casos)) {
+  for (const id of c.enf) if (!ids.has(id)) err.push(`${c.id}: enf inexistente ${id}`);
+  for (const i of c.imgs) if (!existsSync(`public/img/${i.src}.webp`)) err.push('falta imagen ' + i.src);
+}
 const tids = new Set(TEMAS.map((t) => t.id));
+for (const k of CLAVES_POWER) if (!tids.has(k)) err.push('power: tema inexistente ' + k);
 import { DIAS } from '../src/lib/cronograma';
 for (const d of DIAS) for (const t of d.temas) if (!tids.has(t)) err.push(`cronograma ${d.fecha}: tema inexistente ${t}`);
 const porOrigen = imgs.reduce((a, i) => ((a[i.origen] = (a[i.origen] || 0) + 1), a), {} as Record<string, number>);

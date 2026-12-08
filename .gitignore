@@ -5,6 +5,8 @@ tools/__pycache__/
 .claude/
 # Acceso directo malicioso (abre mshta contra un sitio externo): NO publicar
 *.download
+# Grabaciones y fotos de la profe: solo locales
+/PAtologia contenido/
 # > 100 MB: publicados como assets del release «fuentes»
 PDF PROFESORA ORTIZ/REPASO 2 ERA.pptx
 PDF PROFESORA ORTIZ/REPASO 2 ERA1.pptx

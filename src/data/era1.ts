@@ -614,7 +614,9 @@ const lipidos: Tema = {
       teoria: 'Arteriosclerosis = endurecimiento de las arterias (incluye aterosclerosis, arterioloesclerosis hialina/hiperplásica y Mönckeberg). Complicaciones: rotura/ulceración → trombo; hemorragia intraplaca; ateroembolia; aneurisma. Final: aneurisma de aorta abdominal → causa subyacente aterosclerosis.',
       respuesta: 'Macro: aorta con placas amarillentas elevadas, algunas ulceradas y calcificadas. Micro: placa en la íntima con núcleo lipídico necrótico, hendiduras de cristales de colesterol, macrófagos espumosos, linfocitos y cubierta fibrosa con músculo liso; calcificación. Dx: aterosclerosis (placa de ateroma complicada).',
       imgs: [
-        im('R1b/s013_1', 'macro', 'Aorta con placas de ateroma (íntima)'),
+        im('IAM/s011_1', 'macro', 'Aorta: A, placas leves · B, placas complicadas (ulceradas y con trombos)'),
+        im('IAM/s012_2c', 'micro', 'Placa de ateroma con hendiduras de cristales de colesterol y trombo'),
+        im('R1b/s013_1', 'macro', 'Arteria al corte transversal con placa de ateroma amarilla en la íntima'),
         im('R1b/s014_1', 'micro', 'Arteria coronaria con placa de ateroma calcificada que reduce la luz'),
       ],
     },

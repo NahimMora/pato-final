@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ERAS, LAMINAS, temaPorId } from '@/data';
+import { ENFS, ERAS, LAMINAS, temaPorId } from '@/data';
+import { dichoDe } from '@/data/profe';
 import { DIAS, diaActual, fechaCorta, fechaLarga, hoyISO, repasosDe } from '@/lib/cronograma';
 import { toggleDia, useEstado } from '@/lib/store';
 import { TarjetaInstalar } from '@/components/InstalarApp';
@@ -15,6 +16,12 @@ export function Inicio() {
   const repasos = repasosDe(dia.fecha);
   return (
     <div className="pag">
+      <Link to="/ortiz" className="tarjeta tarjeta--rosa primero">
+        <span className="kicker">★ Primero esto</span>
+        <h2>Lo que toma Ortiz</h2>
+        <p>Lo que dijo que entra «sí o sí», con sus palabras, la imagen que muestra y sus exámenes anteriores.</p>
+        <small>{ENFS.filter((e) => dichoDe(e)?.nivel === 1).length} indispensables</small>
+      </Link>
       <section className="hoy">
         <p className="kicker">{esHoy ? 'Hoy' : 'Próximo día'} · {fechaLarga(dia.fecha)}</p>
         <h1>{dia.titulo}</h1>

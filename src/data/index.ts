@@ -2,8 +2,11 @@ import type { Enf, Era, Img, Pregunta, Tema } from './tipos';
 import { ERA1 } from './era1';
 import { ERA2 } from './era2';
 import { ERA3 } from './era3';
+import { ordenarTema } from './profe';
+import { sumarPower } from './power';
 
-export const ERAS: Era[] = [ERA1, ERA2, ERA3];
+/** Dentro de cada tema, primero lo que toma la profe. */
+export const ERAS: Era[] = [ERA1, ERA2, ERA3].map((e) => ({ ...e, temas: e.temas.map((t) => sumarPower(ordenarTema(t))) }));
 export const TEMAS: Tema[] = ERAS.flatMap((e) => e.temas);
 export const temaPorId = (id: string) => TEMAS.find((t) => t.id === id);
 

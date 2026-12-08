@@ -4,6 +4,7 @@ import { ERAS, imgUrl } from '@/data';
 import type { Enf, Img, NodoMapa, Tema } from '@/data/tipos';
 import { useState } from 'react';
 import { Marcas, ORIGEN } from '@/components/Imagen';
+import { dichoDe, NIVELES } from '@/data/profe';
 import { Rich, Inline } from '@/components/Rich';
 
 /* Apunte A4 por ERA. Orden por bloque: mapa → introducción breve → láminas (macro, micro, dx, clave) → cuadros.
@@ -12,7 +13,7 @@ import { Rich, Inline } from '@/components/Rich';
 const PRIO: Record<string, number> = { repaso: 0, ortiz: 1, catedra: 2, externa: 3 };
 /** Hasta 3 imágenes por patología: primero las de repasos, con macro y micro si existen. */
 function elegirImgs(e: Enf): Img[] {
-  const xs = e.imgs.filter((i) => i.tipo !== 'esquema').sort((a, b) => PRIO[a.origen] - PRIO[b.origen]);
+  const xs = e.imgs.filter((i) => i.tipo !== 'esquema').sort((a, b) => Number(!!b.profe) - Number(!!a.profe) || PRIO[a.origen] - PRIO[b.origen]);
   const out: Img[] = [];
   const macro = xs.find((i) => i.tipo === 'macro' || i.tipo === 'clinica');
   const micro = xs.find((i) => i.tipo === 'micro' || i.tipo === 'cito');
@@ -60,10 +61,12 @@ function PImg({ img }: { img: Img }) {
 function PLamina({ e, n }: { e: Enf; n: string }) {
   const imgs = elegirImgs(e);
   const uno = imgs.length === 1;
-  const cab = <header className="pl__cab"><span className="pl__n">{n}</span><h4>{e.nombre}</h4><small>{e.organo}</small></header>;
+  const d = dichoDe(e);
+  const cab = <header className="pl__cab"><span className="pl__n">{n}</span><h4>{e.nombre}</h4>{d && <span className={`pl__prof n${d.nivel}`}>{NIVELES[d.nivel].t}</span>}<small>{e.organo}</small></header>;
   const figs = imgs.length > 0 && <div className={`pl__imgs c${imgs.length}`}>{imgs.map((i) => <PImg key={i.src} img={i} />)}</div>;
   const datos = (
       <dl className="pl__d">
+        {d && (d.cita || d.pide) && <><dt className="k-profe">ORTIZ</dt><dd>{d.cita && <i>«{d.cita}» </i>}{d.pide}{d.ojo && <> <b>Ojo:</b> {d.ojo}</>}</dd></>}
         {e.macro && <><dt className="k-macro">MACRO</dt><dd>{e.macro}</dd></>}
         {e.micro && <><dt className="k-micro">MICRO</dt><dd>{e.micro}</dd></>}
         <dt className="k-dx">DX</dt><dd><b>{e.nombre}</b></dd>
@@ -91,7 +94,7 @@ function PTema({ t }: { t: Tema }) {
         <h3>Para entenderlo</h3>
         <Rich t={t.entender[0].texto} />
       </div>
-      {t.sinOrtiz && t.entender.slice(1).map((s) => <div key={s.titulo} className="p-intro"><h3>{s.titulo}</h3><Rich t={s.texto} /></div>)}
+      {t.entender.slice(1).filter((s) => t.sinOrtiz || s.power).map((s) => <div key={s.titulo} className="p-intro"><h3>{s.power && 'Teoría para el choice · '}{s.titulo}</h3><Rich t={s.texto} /></div>)}
       {t.enfs.map((e) => <PLamina key={e.id} e={e} n={`${t.num}.${++k}`} />)}
       {t.cuadros?.map((c) => (
         <div key={c.titulo} className="p-cuadro">

@@ -71,7 +71,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nx-icono { background: none; border: 1px solid var(--linea); color: var(--tinta-2) !important; border-radius: 999px; width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer; text-decoration: none; font-size: 19px; }
 @media (min-width: 900px) { .nx-top nav { display: flex; } }
 .nx-pie { position: fixed; inset: auto 0 0 0; z-index: 30; background: var(--capa); border-top: 1px solid var(--linea); padding-bottom: env(safe-area-inset-bottom); }
-.nx-pie nav { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+.nx-pie nav { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
 .nx-pie a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; text-decoration: none; color: var(--tinta-3); font-size: 12px; font-weight: 700; }
 .nx-pie__i { font-size: 20px; line-height: 1.1; }
 .nx-pie a.active { color: var(--rosa); }
@@ -327,3 +327,19 @@ html[data-tema='claro'] .rich strong { color: var(--rosa-2); }
 .inst-otros { margin: 8px 0 0; }
 .inst-otros summary { cursor: pointer; font-weight: 700; color: var(--azul); padding: 6px 0; }
 .inst-otros h4 { margin: 12px 0 6px; }
+
+/* Lo que toma la profe */
+.primero { margin-bottom: 18px; }
+.prof { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px; background: var(--capa-2); color: var(--tinta-2); border: 1px solid var(--linea); }
+.prof--1 { background: var(--rosa); color: var(--fondo); border-color: var(--rosa); }
+.prof--2 { background: var(--oro-f); color: var(--oro); border-color: var(--oro); }
+.prof--3 { background: var(--azul-f); color: var(--azul); border-color: var(--azul); }
+.dicho { border-left: 4px solid var(--linea); background: var(--capa-2); border-radius: 12px; padding: 10px 14px; margin: 10px 0; font-size: 15.5px; }
+.dicho--1 { border-color: var(--rosa); }
+.dicho--2 { border-color: var(--oro); }
+.dicho--3 { border-color: var(--azul); }
+.dicho p { margin: 4px 0; }
+.dicho__cab small { color: var(--tinta-3); }
+.dicho blockquote { margin: 6px 0; font-size: 17px; font-style: italic; }
+.caso { padding-left: 22px; display: grid; gap: 10px; }
+.caso p { margin: 4px 0 0; }

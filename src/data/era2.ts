@@ -860,7 +860,18 @@ const respiratorio: Tema = {
       texto: '**Neumonía lobar** (S. pneumoniae): congestión → hepatización roja → gris → resolución (ver ERA 1). **Bronconeumonía**: focos parcheados alrededor de bronquiolos. **Intersticial / atípica**: Mycoplasma, virus; en **HIV**: *Pneumocystis jirovecii*.\n\n**Carcinoma de pulmón**: el de mayor mortalidad en ambos sexos. **Adenocarcinoma** (el más frecuente, periférico, también en no fumadores), **escamoso** (central, tabaco, hipercalcemia por PTHrp), **células pequeñas** (central, el de **peor pronóstico**, síndromes paraneoplásicos: ACTH → Cushing, ADH), células grandes.\n\n**Tumor de Pancoast** (vértice): invade el simpático → **síndrome de Claude-Bernard-Horner** (ptosis, miosis, enoftalmos, anhidrosis homolateral) + omalgia. **Hipocratismo digital** (Bamberger-Pierre Marie) → pulmón.\n\n**Mesotelioma maligno**: pleura, **asbesto**, patrón **bifásico** (epitelial + sarcomatoso).',
     },
   ],
-  enfs: [],
+  enfs: [
+    {
+      id: 'ca-pulmon', nombre: 'Carcinoma epidermoide de pulmón', alias: ['carcinoma epidermoide de pulmon', 'carcinoma escamoso de pulmon', 'cancer de pulmon'], organo: 'Pulmón (bronquio principal)', origen: 'Tumor maligno CENTRAL, del epitelio bronquial con metaplasia escamosa (tabaco).',
+      macro: 'Tumor sólido, circunscripto, homogéneo, blanco-grisáceo, junto a la bifurcación bronquial; se mete entre los cartílagos y comprime el bronquio.',
+      micro: 'Nidos y cordones de células escamosas atípicas que infiltran el estroma, con PERLAS CÓRNEAS y puentes intercelulares.',
+      clave: 'Central + perlas córneas = epidermoide; periférico + glándulas = adenocarcinoma.',
+      teoria: 'Algoritmo: central → broncoscopía con cepillado y biopsia; periférico → punción transtorácica. Tabaco. Hipercalcemia paraneoplásica (PTHrp).',
+      respuesta: 'Macro: tumor sólido, homogéneo, blanco-grisáceo, en la bifurcación bronquial, que comprime el bronquio. Micro: nidos de células escamosas atípicas con perlas córneas que infiltran el estroma. Dx: carcinoma epidermoide de pulmón.',
+      imgs: [im('EX2/s002_1', 'macro', 'Tumor central junto a la bifurcación de los bronquios'), im('EX2/s003_1', 'micro', 'Carcinoma epidermoide de pulmón (panorámica)')],
+      confunde: ['carcinoma-epidermoide-neo'],
+    },
+  ],
   preguntas: [
     { id: 'resp-f20', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 20`, enunciado: '¿En cuál de las siguientes alteraciones los fumadores presentan tos crónica y aumento de la producción de esputo, habitualmente asociada a enfisema e hipertrofia del VD?', opciones: ['Neumonía por hipersensibilidad', 'Enfisema mixto', 'Neumonitis intersticial', 'EPOC', 'Bronquiolitis'], correcta: 3, explica: 'Bronquitis crónica + enfisema = EPOC; da cor pulmonale crónico.' },
     { id: 'resp-f107', tipo: 'mc', origen: 'final', fuente: `${F} · preg. 107 (2.ª)`, enunciado: 'Citología de esputo con espirales de Curschmann, cristales de Charcot-Leyden y eosinófilos en abundante moco. ¿Qué enfermedad tiene el paciente?', opciones: ['Bronquiectasia', 'Asma', 'Enfisema centrolobulillar', 'Bronquitis crónica', 'Aspiración de cuerpo extraño'], correcta: 1, explica: 'Hallazgos clásicos del asma.' },

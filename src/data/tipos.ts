@@ -22,6 +22,8 @@ export interface Img {
   /** Archivo + diapositiva / página. */
   ref: string;
   marcas?: Marca[];
+  /** La profe la mostró como imagen de examen (lo completa profe.ts). */
+  profe?: boolean;
   /** Recorte para mostrar solo una parte de una imagen compuesta (en %). */
   recorte?: { x: number; y: number; w: number; h: number };
   /** Lo que realmente se ve en ESTA imagen (si difiere de lo general). */
@@ -55,6 +57,8 @@ export interface Slide {
   /** Texto con **negrita**; párrafos separados por \n\n; viñetas con "- ". */
   texto: string;
   img?: Img;
+  /** Teoría de los PowerPoints de Ortiz para el choice (la suma power.ts). */
+  power?: boolean;
 }
 
 export interface NodoMapa {
