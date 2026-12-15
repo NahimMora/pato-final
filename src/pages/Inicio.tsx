@@ -16,6 +16,10 @@ export function Inicio() {
   const repasos = repasosDe(dia.fecha);
   return (
     <div className="pag">
+      <Link to="/ortiz-18" className="tarjeta tarjeta--rosa primero">
+        <strong>ORTIZ — Examen del viernes 18/12</strong>
+        <p>Choices, repaso imprescindible y práctica de dos imágenes.</p>
+      </Link>
       <Link to="/ortiz" className="tarjeta tarjeta--rosa primero">
         <span className="kicker">★ Primero esto</span>
         <h2>Lo que toma Ortiz</h2>

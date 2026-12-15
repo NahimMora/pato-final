@@ -7,6 +7,7 @@ import { Simulador } from './pages/Simulador';
 import { Mapas } from './pages/Mapas';
 import { Repasos } from './pages/Repasos';
 import { Ortiz } from './pages/Ortiz';
+import { Ortiz18 } from './pages/Ortiz18';
 import { Buscar } from './pages/Buscar';
 import { Imprimir } from './pages/Imprimir';
 
@@ -18,6 +19,7 @@ export function App() {
         <Route element={<Shell />}>
           <Route index element={<Inicio />} />
           <Route path="ortiz" element={<Ortiz />} />
+          <Route path="ortiz-18" element={<Ortiz18 />} />
           <Route path="eras" element={<ErasPage />} />
           <Route path="era/:n" element={<EraPage />} />
           <Route path="tema/:id" element={<TemaPage />} />

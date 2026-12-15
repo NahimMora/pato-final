@@ -5,6 +5,7 @@ import { BotonInstalar } from './InstalarApp';
 const SECCIONES = [
   { to: '/', label: 'Hoy', icon: '◉', end: true },
   { to: '/ortiz', label: 'Ortiz', icon: '★' },
+  { to: '/ortiz-18', label: 'Ortiz 18/12', icon: '✎' },
   { to: '/eras', label: 'ERA', icon: '▤' },
   { to: '/simulador', label: 'Láminas', icon: '◎' },
   { to: '/mapas', label: 'Mapas', icon: '⌘' },
