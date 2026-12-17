@@ -8,6 +8,7 @@ import {
   BANCO_ORTIZ, CHOICES_ORTIZ, ERAS_ORTIZ, IMAGENES_ORTIZ, MODELO_IMAGENES, MODELOS_ORTIZ, resolverReferencia,
 } from '../src/data/ortiz18';
 import { norm } from '../src/data';
+import { DEFINITIVO } from '../src/data/definitivo';
 const err: string[] = [];
 const ids = new Set<string>();
 for (const e of ENFS) { if (ids.has(e.id)) err.push('enf duplicada ' + e.id); ids.add(e.id); }
@@ -80,6 +81,12 @@ MODELOS_ORTIZ.forEach((modelo, i) => {
 });
 if (MODELO_IMAGENES.length !== 2 || new Set(MODELO_IMAGENES.map((l) => l.enf.id)).size !== 2) err.push('Ortiz: simulacro de dos imágenes inválido');
 for (const { img } of IMAGENES_ORTIZ) if (!existsSync(`public/img/${img.src}.webp`)) err.push('Ortiz: falta imagen ' + img.src);
+for (const p of DEFINITIVO) {
+  if (p.opciones.length !== 4 || new Set(p.opciones.map(norm)).size !== 4 || !p.opciones[p.correcta] || !p.explica || !p.otras) err.push(`Definitivo: choice inválido ${p.id}`);
+  if (p.img && !existsSync(`public/img/${p.img.src}.webp`)) err.push('Definitivo: falta imagen ' + p.img.src);
+}
+if (new Set(DEFINITIVO.map((p) => norm(p.enunciado))).size !== DEFINITIVO.length) err.push('Definitivo: enunciado repetido');
+console.log(`Definitivo: ${DEFINITIVO.length} choices explicados`);
 console.log(`Ortiz 18/12: ${BANCO_ORTIZ.length} choices nuevos, ${MODELOS_ORTIZ.length} modelos y ${IMAGENES_ORTIZ.length} láminas de práctica`);
 console.log(`${TEMAS.length} temas · ${ENFS.length} patologías · ${LAMINAS.length} láminas · ${PREGUNTAS.length} preguntas (${PREGUNTAS.filter((p) => p.origen === 'final').length} reales de final, ${PREGUNTAS.filter((p) => p.origen === 'ortiz').length} de Ortiz)`);
 console.log('imágenes por origen', porOrigen);

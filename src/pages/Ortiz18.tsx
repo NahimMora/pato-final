@@ -9,8 +9,10 @@ import {
 } from '@/data/ortiz18';
 import { temaPorId, type EnfCtx } from '@/data';
 import { DICHOS } from '@/data/profe';
+import { DEFINITIVO, TITULO_DEFINITIVO } from '@/data/definitivo';
+import { Definitivo } from './Definitivo';
 
-type Vista = 'inicio' | 'repaso' | 'laminas' | 'desarrollo' | `era-${number}` | `modelo-${number}`;
+type Vista = 'inicio' | 'repaso' | 'laminas' | 'desarrollo' | 'definitivo' | `era-${number}` | `modelo-${number}`;
 const dichoDe = (enf: EnfCtx) => DICHOS.find((d) => d.enf === enf.id);
 const mamaOrtiz = temaPorId('mama');
 
@@ -119,6 +121,9 @@ export function Ortiz18() {
         <small>Fuente: audios de WhatsApp del 15/12, 14:46:11–14:46:13.</small>
       </details>
       <div className="inicio-grid">
+        <button className="tarjeta" onClick={() => setVista('definitivo')}>
+          <strong>{TITULO_DEFINITIVO}</strong><p>{DEFINITIVO.length} choices · cada respuesta justificada, con imágenes</p>
+        </button>
         {MODELOS_ORTIZ.map((ids, i) => <button key={i} className="tarjeta" disabled={!ids.length} onClick={() => setVista(`modelo-${i + 1}`)}>
           <strong>Simulacro Ortiz {i + 1}</strong><p>20 choices textuales · 15 accesibles y 5 difíciles</p>
         </button>)}
@@ -137,6 +142,7 @@ export function Ortiz18() {
       <h2>{vista.startsWith('modelo-') ? 'Simulacro Ortiz ' + vista.slice(7) : 'Banco ERA ' + vista.slice(4)}</h2>
       <Choice key={vista} preguntas={preguntas} simulacro={vista.startsWith('modelo-')} />
     </>}
+    {vista === 'definitivo' && <><h2>{TITULO_DEFINITIVO}</h2><Definitivo /></>}
     {vista === 'repaso' && <section>
       <h2>Lo que tengo que saber sí o sí para promocionar</h2>
       {ERAS_ORTIZ.map((era) => <section key={era}><h3>ERA {era}</h3>
