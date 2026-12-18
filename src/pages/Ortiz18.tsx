@@ -70,10 +70,19 @@ function Choice({ preguntas, simulacro, clave, nombre }: { preguntas: ChoiceOrti
     <fieldset key={actual.id}>
       <legend>{actual.enunciado}</legend>
       {actual.recordada && <p className="tenue">Recordada del lunes 14/12 · reconstrucción</p>}
-      {actual.opciones.map((opcion, i) => <label key={opcion} style={{ display: 'block', padding: '0.35rem' }}>
-        <input type="radio" name={actual.id} checked={respuestas[actual.id] === i}
-          onChange={() => setRespuestas({ ...respuestas, [actual.id]: i })} /> {opcion}
-      </label>)}
+      {actual.opciones.map((opcion, i) => {
+        const respondida = respuestas[actual.id] != null;
+        const marca = !respondida ? '' : i === actual.correcta ? '✓ ' : i === respuestas[actual.id] ? '✗ ' : '';
+        const fondo = !respondida ? undefined : i === actual.correcta ? 'var(--verde-f)' : i === respuestas[actual.id] ? 'var(--rosa-f)' : undefined;
+        return <label key={opcion} style={{ display: 'block', padding: '0.35rem', borderRadius: 8, background: fondo }}>
+          <input type="radio" name={actual.id} checked={respuestas[actual.id] === i} disabled={respondida}
+            onChange={() => setRespuestas({ ...respuestas, [actual.id]: i })} /> {marca}{opcion}
+        </label>;
+      })}
+      {respuestas[actual.id] != null && <div className={`preg__explica ${respuestas[actual.id] === actual.correcta ? 'ok' : 'mal'}`}>
+        <strong>{respuestas[actual.id] === actual.correcta ? '¡Correcta!' : `Era: ${actual.opciones[actual.correcta]}.`}</strong> {actual.explica}
+        <p className="tenue">{actual.fuente}</p>
+      </div>}
     </fieldset>
     <div className="fila">
       <button className="btn" disabled={!indice} onClick={() => setIndice(indice - 1)}>Anterior</button>
