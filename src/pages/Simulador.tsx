@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ERAS, LAMINAS, PREGUNTAS, TEMAS, enfPorId, norm, type Lamina } from '@/data';
 import { dichoDe } from '@/data/profe';
@@ -6,7 +6,7 @@ import { TarjetaPractica, Leyenda } from './TemaPage';
 import { Imagen } from '@/components/Imagen';
 import { PreguntaMC } from '@/components/Bloques';
 import { Mapa } from '@/components/Mapa';
-import { quitarError, registrarLamina, TIPOS_ERROR, useEstado, type TipoError } from '@/lib/store';
+import { quitarError, registrarIntento, registrarLamina, TIPOS_ERROR, useEstado, type TipoError } from '@/lib/store';
 
 type Modo = 'ident' | 'nombre' | 'examen' | 'errores';
 const MODOS: { id: Modo; t: string; d: string }[] = [
@@ -219,6 +219,7 @@ function ModoExamen({ ls, era }: { ls: Lamina[]; era: string }) {
   if (k >= items.length)
     return (
       <div className="tarjeta">
+        <GuardarIntento aciertos={ok} total={items.filter((x) => x.t === 'mc').length} />
         <h2>Simulacro terminado</h2>
         <p>Multiple choice correctas: {ok}. Las láminas falladas quedaron en el banco de errores.</p>
         <div className="fila"><button type="button" className="btn btn--pri" onClick={() => { setK(0); setOk(0); setRonda(ronda + 1); }}>Otro simulacro</button><Link className="btn" to="/simulador?modo=errores">Ver errores</Link></div>
@@ -242,6 +243,12 @@ function ModoExamen({ ls, era }: { ls: Lamina[]; era: string }) {
       )}
     </>
   );
+}
+
+/** Guarda una sola vez el resultado del simulacro mixto al terminarlo. */
+function GuardarIntento({ aciertos, total }: { aciertos: number; total: number }) {
+  useEffect(() => { if (total) registrarIntento('laminas:examen', 'Simulacro de láminas (choice intercalados)', aciertos, total); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
 }
 
 function BancoErrores() {

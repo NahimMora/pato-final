@@ -19,9 +19,15 @@ export interface Estado {
   lam: Record<string, { ok: number; mal: number; ultima: string }>;
   mc: Record<string, { ok: boolean; fecha: string }>;
   notas: Record<string, string>;
+  /** Exámenes a medio hacer: se retoman al volver. */
+  sesiones: Record<string, Sesion>;
+  /** Resultados de simulacros terminados (más reciente primero). */
+  historial: Intento[];
 }
+export interface Sesion { respuestas: Record<string, number>; indice: number; fecha: string }
+export interface Intento { clave: string; nombre: string; aciertos: number; total: number; fecha: string; ts: number }
 const CLAVE = 'pato-final:v1';
-const vacio = (): Estado => ({ pasos: {}, dias: {}, errores: {}, lam: {}, mc: {}, notas: {} });
+const vacio = (): Estado => ({ pasos: {}, dias: {}, errores: {}, lam: {}, mc: {}, notas: {}, sesiones: {}, historial: [] });
 
 function cargar(): Estado {
   try {
@@ -31,13 +37,16 @@ function cargar(): Estado {
   }
 }
 let estado: Estado = cargar();
+/** false si el navegador no deja escribir (modo privado, almacenamiento lleno o bloqueado). */
+let guardadoOk = true;
 const subs = new Set<() => void>();
 function guardar(e: Estado) {
   estado = e;
   try {
     localStorage.setItem(CLAVE, JSON.stringify(e));
+    guardadoOk = true;
   } catch {
-    /* almacenamiento lleno o bloqueado: se mantiene en memoria */
+    guardadoOk = false; // se mantiene en memoria y la app avisa
   }
   subs.forEach((f) => f());
 }
@@ -51,7 +60,32 @@ export function useEstado(): Estado {
   return useSyncExternalStore(suscribir, () => estado);
 }
 export const getEstado = () => estado;
-const hoy = () => new Date().toISOString().slice(0, 10);
+export const useGuardadoOk = () => useSyncExternalStore(suscribir, () => guardadoOk);
+/** Fecha local (no UTC: de noche en Argentina UTC ya es el día siguiente). */
+const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+/** Pide al navegador que no borre este almacenamiento si falta espacio, y sincroniza entre pestañas. */
+export function protegerAlmacenamiento() {
+  navigator.storage?.persist?.().catch(() => {});
+  window.addEventListener('storage', (ev) => {
+    if (ev.key !== CLAVE) return;
+    estado = cargar();
+    subs.forEach((f) => f());
+  });
+}
+export function guardarSesion(clave: string, respuestas: Record<string, number>, indice: number) {
+  guardar({ ...estado, sesiones: { ...estado.sesiones, [clave]: { respuestas, indice, fecha: hoy() } } });
+}
+export function borrarSesion(clave: string) {
+  if (!estado.sesiones[clave]) return;
+  const sesiones = { ...estado.sesiones };
+  delete sesiones[clave];
+  guardar({ ...estado, sesiones });
+}
+export function registrarIntento(clave: string, nombre: string, aciertos: number, total: number) {
+  const intento: Intento = { clave, nombre, aciertos, total, fecha: hoy(), ts: Date.now() };
+  guardar({ ...estado, historial: [intento, ...estado.historial].slice(0, 200) });
+}
 
 export function marcarPaso(tema: string, paso: number) {
   const p = new Set(estado.pasos[tema] || []);

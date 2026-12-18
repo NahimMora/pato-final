@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Imagen } from '@/components/Imagen';
 import { Inline, Rich } from '@/components/Rich';
-import { registrarMC } from '@/lib/store';
-import { DEFINITIVO } from '@/data/definitivo';
+import { borrarSesion, getEstado, guardarSesion, registrarIntento, registrarMC } from '@/lib/store';
+import { DEFINITIVO, TITULO_DEFINITIVO } from '@/data/definitivo';
+
+const CLAVE = 'definitivo';
 
 /** Las tres etapas respecto de la membrana basal. */
 function EsquemaBasal() {
@@ -29,8 +31,10 @@ function EsquemaBasal() {
 }
 
 export function Definitivo() {
-  const [respuestas, setRespuestas] = useState<Record<string, number>>({});
-  const [indice, setIndice] = useState(0);
+  const previa = getEstado().sesiones[CLAVE];
+  const [respuestas, setRespuestas] = useState<Record<string, number>>(previa?.respuestas ?? {});
+  const [indice, setIndiceRaw] = useState(Math.min(previa?.indice ?? 0, DEFINITIVO.length - 1));
+  const setIndice = (i: number) => { setIndiceRaw(i); guardarSesion(CLAVE, respuestas, i); };
   const p = DEFINITIVO[indice];
   const elegida = respuestas[p.id];
   const respondida = elegida != null;
@@ -40,8 +44,12 @@ export function Definitivo() {
 
   function responder(i: number) {
     if (respondida) return;
-    setRespuestas({ ...respuestas, [p.id]: i });
+    const nuevas = { ...respuestas, [p.id]: i };
+    setRespuestas(nuevas);
     registrarMC(p.id, i === p.correcta);
+    guardarSesion(CLAVE, nuevas, indice);
+    if (Object.keys(nuevas).length === DEFINITIVO.length)
+      registrarIntento(CLAVE, TITULO_DEFINITIVO, DEFINITIVO.filter((q) => nuevas[q.id] === q.correcta).length, DEFINITIVO.length);
   }
 
   return <section className="rich">
@@ -73,7 +81,7 @@ export function Definitivo() {
       <button type="button" className="btn" disabled={!indice} onClick={() => setIndice(indice - 1)}>Anterior</button>
       <button type="button" className="btn btn--pri" disabled={indice === DEFINITIVO.length - 1} onClick={() => setIndice(indice + 1)}>Siguiente →</button>
       <button type="button" className="btn" disabled={fallada < 0} onClick={() => setIndice(fallada)}>Ir a la primera fallada</button>
-      <button type="button" className="btn" disabled={!total} onClick={() => { setRespuestas({}); setIndice(0); }}>Empezar de nuevo</button>
+      <button type="button" className="btn" disabled={!total} onClick={() => { setRespuestas({}); setIndiceRaw(0); borrarSesion(CLAVE); }}>Empezar de nuevo</button>
     </div>
   </section>;
 }

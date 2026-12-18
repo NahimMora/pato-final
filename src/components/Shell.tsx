@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BotonInstalar } from './InstalarApp';
+import { useGuardadoOk, useEstado } from '@/lib/store';
 
 const SECCIONES = [
   { to: '/', label: 'Hoy', icon: '◉', end: true },
@@ -15,6 +16,8 @@ const CLAVE_TEMA = 'pato-final:tema-visual';
 
 export function Shell() {
   const loc = useLocation();
+  useEstado(); // vuelve a leer el estado de guardado tras cada cambio
+  const guardadoOk = useGuardadoOk();
   const [tema, setTema] = useState<'oscuro' | 'claro'>(() => (localStorage.getItem(CLAVE_TEMA) === 'claro' ? 'claro' : 'oscuro'));
   useEffect(() => {
     document.documentElement.dataset.tema = tema;
@@ -47,6 +50,7 @@ export function Shell() {
           </button>
         </div>
       </header>
+      {!guardadoOk && <p role="alert" className="tarjeta" style={{ margin: 8 }}><b>Ojo: el navegador no deja guardar tu progreso</b> (modo privado o sin espacio). Lo que hagas se pierde al cerrar. Salí del modo privado, o descargá el progreso desde Repasos.</p>}
       <main id="principal">
         <Outlet />
       </main>

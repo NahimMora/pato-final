@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Imagen } from '@/components/Imagen';
 import { Inline, Rich } from '@/components/Rich';
-import { registrarMC, useEstado } from '@/lib/store';
+import { borrarSesion, getEstado, guardarSesion, registrarIntento, registrarMC, useEstado } from '@/lib/store';
 import {
   BANCO_ORTIZ, CHOICES_ORTIZ, ERAS_ORTIZ, IMAGENES_ORTIZ, META_PROMOCION,
   MODELOS_ORTIZ, MODELO_IMAGENES, REPASO_ORTIZ, TITULO_ORTIZ, type ChoiceOrtiz,
@@ -34,21 +34,26 @@ function Ficha({ enf }: { enf: EnfCtx }) {
   </div>;
 }
 
-function Choice({ preguntas, simulacro }: { preguntas: ChoiceOrtiz[]; simulacro: boolean }) {
-  const [respuestas, setRespuestas] = useState<Record<string, number>>({});
+function Choice({ preguntas, simulacro, clave, nombre }: { preguntas: ChoiceOrtiz[]; simulacro: boolean; clave: string; nombre: string }) {
+  const previa = getEstado().sesiones[clave];
+  const [respuestas, setRespuestasRaw] = useState<Record<string, number>>(previa?.respuestas ?? {});
   const [finalizado, setFinalizado] = useState(false);
-  const [indice, setIndice] = useState(0);
+  const [indice, setIndiceRaw] = useState(Math.min(previa?.indice ?? 0, preguntas.length - 1));
+  const setRespuestas = (r: Record<string, number>) => { setRespuestasRaw(r); guardarSesion(clave, r, indice); };
+  const setIndice = (i: number) => { setIndiceRaw(i); guardarSesion(clave, respuestas, i); };
   const actual = preguntas[indice];
   if (!actual) return <p>Banco en preparación.</p>;
   const total = Object.keys(respuestas).length;
   const aciertos = preguntas.filter((p) => respuestas[p.id] === p.correcta).length;
   function finalizar() {
     for (const p of preguntas) registrarMC(p.id, respuestas[p.id] === p.correcta);
+    registrarIntento(clave, nombre, aciertos, preguntas.length);
+    borrarSesion(clave);
     setFinalizado(true);
   }
   if (finalizado) return <>
     <h3>{aciertos}/{preguntas.length}{simulacro && (aciertos >= META_PROMOCION ? ' · Promocionaste' : ' · Debajo del umbral de promoción')}</h3>
-    <button className="btn" onClick={() => { setIndice(0); setRespuestas({}); setFinalizado(false); }}>Reintentar</button>
+    <button className="btn" onClick={() => { setIndiceRaw(0); setRespuestasRaw({}); setFinalizado(false); }}>Reintentar</button>
     <ol>
       {preguntas.map((p) => <li key={p.id} className="rich">
         <details open={respuestas[p.id] !== p.correcta}>
@@ -101,7 +106,11 @@ function Desarrollo() {
 
 export function Ortiz18() {
   const [vista, setVista] = useState<Vista>('inicio');
-  const { mc } = useEstado();
+  const { mc, sesiones, historial } = useEstado();
+  const estadoDe = (clave: string) => {
+    const s = sesiones[clave], u = historial.find((h) => h.clave === clave);
+    return [s && `en curso: ${Object.keys(s.respuestas).length} respondidas`, u && `último: ${u.aciertos}/${u.total}`].filter(Boolean).join(' · ');
+  };
   const preguntas = vista.startsWith('era-')
     ? BANCO_ORTIZ.filter((p) => p.tema.era === Number(vista.slice(4)))
     : (MODELOS_ORTIZ[Number(vista.slice(7)) - 1] ?? []).flatMap((id) => {
@@ -123,24 +132,32 @@ export function Ortiz18() {
       <div className="inicio-grid">
         <button className="tarjeta" onClick={() => setVista('definitivo')}>
           <strong>{TITULO_DEFINITIVO}</strong><p>{DEFINITIVO.length} choices · cada respuesta justificada, con imágenes</p>
+          <small>{estadoDe('definitivo')}</small>
         </button>
         {MODELOS_ORTIZ.map((ids, i) => <button key={i} className="tarjeta" disabled={!ids.length} onClick={() => setVista(`modelo-${i + 1}`)}>
           <strong>Simulacro Ortiz {i + 1}</strong><p>20 choices textuales · 15 accesibles y 5 difíciles</p>
+          <small>{estadoDe(`ortiz18:modelo-${i + 1}`)}</small>
         </button>)}
         {ERAS_ORTIZ.map((era) => {
           const items = BANCO_ORTIZ.filter((p) => p.tema.era === era);
           return <button key={era} className={`tarjeta era-${era}`} onClick={() => setVista(`era-${era}`)}>
             <strong>Banco ERA {era}</strong><p>{items.filter((p) => mc[p.id]).length}/{items.length} practicadas</p>
+            <small>{estadoDe(`ortiz18:era-${era}`)}</small>
           </button>;
         })}
         <button className="tarjeta" onClick={() => setVista('repaso')}>Lo que tengo que saber sí o sí para promocionar</button>
         <button className="tarjeta" onClick={() => setVista('laminas')}>Imágenes prioritarias de Ortiz</button>
         <button className="tarjeta" onClick={() => setVista('desarrollo')}>Simulacro de dos imágenes</button>
       </div>
+      {historial.length > 0 && <details className="rich" open>
+        <summary>Mis resultados ({historial.length})</summary>
+        <ul>{historial.slice(0, 15).map((h) => <li key={h.ts}>{h.fecha} · {h.nombre}: <b>{h.aciertos}/{h.total}</b></li>)}</ul>
+        <small>Se guardan en este dispositivo. Para pasarlos a otro, descargá el progreso desde Repasos.</small>
+      </details>}
     </>}
     {preguntas.length > 0 && <>
       <h2>{vista.startsWith('modelo-') ? 'Simulacro Ortiz ' + vista.slice(7) : 'Banco ERA ' + vista.slice(4)}</h2>
-      <Choice key={vista} preguntas={preguntas} simulacro={vista.startsWith('modelo-')} />
+      <Choice key={vista} preguntas={preguntas} simulacro={vista.startsWith('modelo-')} clave={`ortiz18:${vista}`} nombre={vista.startsWith('modelo-') ? 'Simulacro Ortiz ' + vista.slice(7) : 'Banco ERA ' + vista.slice(4)} />
     </>}
     {vista === 'definitivo' && <><h2>{TITULO_DEFINITIVO}</h2><Definitivo /></>}
     {vista === 'repaso' && <section>
