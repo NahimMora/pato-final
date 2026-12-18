@@ -56,7 +56,7 @@ export function PreguntaMC({ p, onResp }: { p: Pregunta; onResp?: (ok: boolean) 
                 onClick={() => {
                   setElegida(i);
                   const ok = i === p.correcta;
-                  registrarMC(p.id, ok);
+                  registrarMC(p.id, ok, i);
                   onResp?.(ok);
                 }}
               >

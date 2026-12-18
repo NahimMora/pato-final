@@ -11,8 +11,9 @@ import { temaPorId, type EnfCtx } from '@/data';
 import { DICHOS } from '@/data/profe';
 import { DEFINITIVO, TITULO_DEFINITIVO } from '@/data/definitivo';
 import { Definitivo } from './Definitivo';
+import { MisErrores } from './MisErrores';
 
-type Vista = 'inicio' | 'repaso' | 'laminas' | 'desarrollo' | 'definitivo' | `era-${number}` | `modelo-${number}`;
+type Vista = 'inicio' | 'repaso' | 'laminas' | 'desarrollo' | 'definitivo' | 'errores' | `era-${number}` | `modelo-${number}`;
 const dichoDe = (enf: EnfCtx) => DICHOS.find((d) => d.enf === enf.id);
 const mamaOrtiz = temaPorId('mama');
 
@@ -39,14 +40,18 @@ function Choice({ preguntas, simulacro, clave, nombre }: { preguntas: ChoiceOrti
   const [respuestas, setRespuestasRaw] = useState<Record<string, number>>(previa?.respuestas ?? {});
   const [finalizado, setFinalizado] = useState(false);
   const [indice, setIndiceRaw] = useState(Math.min(previa?.indice ?? 0, preguntas.length - 1));
-  const setRespuestas = (r: Record<string, number>) => { setRespuestasRaw(r); guardarSesion(clave, r, indice); };
+  const setRespuestas = (r: Record<string, number>) => {
+    setRespuestasRaw(r);
+    guardarSesion(clave, r, indice);
+    for (const q of preguntas) if (r[q.id] != null && r[q.id] !== respuestas[q.id]) registrarMC(q.id, r[q.id] === q.correcta, r[q.id]);
+  };
   const setIndice = (i: number) => { setIndiceRaw(i); guardarSesion(clave, respuestas, i); };
   const actual = preguntas[indice];
   if (!actual) return <p>Banco en preparación.</p>;
   const total = Object.keys(respuestas).length;
   const aciertos = preguntas.filter((p) => respuestas[p.id] === p.correcta).length;
   function finalizar() {
-    for (const p of preguntas) registrarMC(p.id, respuestas[p.id] === p.correcta);
+    for (const p of preguntas) registrarMC(p.id, respuestas[p.id] === p.correcta, respuestas[p.id]);
     registrarIntento(clave, nombre, aciertos, preguntas.length);
     borrarSesion(clave);
     setFinalizado(true);
@@ -154,6 +159,7 @@ export function Ortiz18() {
             <small>{estadoDe(`ortiz18:era-${era}`)}</small>
           </button>;
         })}
+        <button className="tarjeta" onClick={() => setVista('errores')}><strong>Mis errores para ChatGPT</strong><p>Todas las que fallaste, con texto listo para copiar</p></button>
         <button className="tarjeta" onClick={() => setVista('repaso')}>Lo que tengo que saber sí o sí para promocionar</button>
         <button className="tarjeta" onClick={() => setVista('laminas')}>Imágenes prioritarias de Ortiz</button>
         <button className="tarjeta" onClick={() => setVista('desarrollo')}>Simulacro de dos imágenes</button>
@@ -168,6 +174,7 @@ export function Ortiz18() {
       <h2>{vista.startsWith('modelo-') ? 'Simulacro Ortiz ' + vista.slice(7) : 'Banco ERA ' + vista.slice(4)}</h2>
       <Choice key={vista} preguntas={preguntas} simulacro={vista.startsWith('modelo-')} clave={`ortiz18:${vista}`} nombre={vista.startsWith('modelo-') ? 'Simulacro Ortiz ' + vista.slice(7) : 'Banco ERA ' + vista.slice(4)} />
     </>}
+    {vista === 'errores' && <><h2>Mis errores para ChatGPT</h2><MisErrores /></>}
     {vista === 'definitivo' && <><h2>{TITULO_DEFINITIVO}</h2><Definitivo /></>}
     {vista === 'repaso' && <section>
       <h2>Lo que tengo que saber sí o sí para promocionar</h2>

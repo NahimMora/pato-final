@@ -46,7 +46,7 @@ export function Definitivo() {
     if (respondida) return;
     const nuevas = { ...respuestas, [p.id]: i };
     setRespuestas(nuevas);
-    registrarMC(p.id, i === p.correcta);
+    registrarMC(p.id, i === p.correcta, i);
     guardarSesion(CLAVE, nuevas, indice);
     if (Object.keys(nuevas).length === DEFINITIVO.length)
       registrarIntento(CLAVE, TITULO_DEFINITIVO, DEFINITIVO.filter((q) => nuevas[q.id] === q.correcta).length, DEFINITIVO.length);

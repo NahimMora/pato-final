@@ -17,7 +17,7 @@ export interface Estado {
   dias: Record<string, boolean>;
   errores: Record<string, ErrorLam>;
   lam: Record<string, { ok: number; mal: number; ultima: string }>;
-  mc: Record<string, { ok: boolean; fecha: string }>;
+  mc: Record<string, { ok: boolean; fecha: string; elegida?: number }>;
   notas: Record<string, string>;
   /** Exámenes a medio hacer: se retoman al volver. */
   sesiones: Record<string, Sesion>;
@@ -113,8 +113,8 @@ export function quitarError(key: string) {
   delete errores[key];
   guardar({ ...estado, errores });
 }
-export function registrarMC(id: string, ok: boolean) {
-  guardar({ ...estado, mc: { ...estado.mc, [id]: { ok, fecha: hoy() } } });
+export function registrarMC(id: string, ok: boolean, elegida?: number) {
+  guardar({ ...estado, mc: { ...estado.mc, [id]: { ok, fecha: hoy(), ...(elegida != null ? { elegida } : {}) } } });
 }
 export function guardarNota(fecha: string, txt: string) {
   guardar({ ...estado, notas: { ...estado.notas, [fecha]: txt } });
